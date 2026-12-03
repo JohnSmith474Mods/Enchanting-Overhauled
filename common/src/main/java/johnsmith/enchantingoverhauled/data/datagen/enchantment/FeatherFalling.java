@@ -32,7 +32,7 @@ public class FeatherFalling {
             Enchantment.enchantment(FeatherFalling.DEFINITION.apply(context))
                     .withEffect(
                             EnchantmentEffectComponents.DAMAGE_PROTECTION,
-                            new AddValue(new PointerValue("feather_falling.damage_protection", new DiminishingReturnsValue(8.F, 2.F, 0.F))),
+                            new AddValue(new PointerValue("feather_falling.damage_protection", new DiminishingReturnsValue(12.F, 3.F, 0.F))),
                             DamageSourceCondition.hasDamageSource(DamageSourcePredicate.Builder.damageType().tag(TagPredicate.is(DamageTypeTags.IS_FALL)).tag(TagPredicate.isNot(DamageTypeTags.BYPASSES_INVULNERABILITY)))
                     )
                     .build(AdaptedEnchantments.FEATHER_FALLING.identifier());

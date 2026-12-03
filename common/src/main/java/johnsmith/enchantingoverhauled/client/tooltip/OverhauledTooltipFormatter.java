@@ -1,18 +1,23 @@
 package johnsmith.enchantingoverhauled.client.tooltip;
 
 import johnsmith.enchantingoverhauled.Config;
+import johnsmith.enchantingoverhauled.Constants;
 import johnsmith.enchantingoverhauled.api.lib.EnchantmentLib;
 import johnsmith.enchantingoverhauled.client.UIFormattingUtil;
 import johnsmith.enchantingoverhauled.api.config.type.EnchantmentHeaderMode;
 import johnsmith.enchantingoverhauled.api.config.type.ObfuscationLevel;
 import johnsmith.enchantingoverhauled.api.tag.Tags;
 
+import johnsmith.enchantmentcore.api.tooltip.DynamicDescriptionFormatter;
 import johnsmith.enchantmentcore.api.tooltip.EnchantmentTooltipFormatter;
 
 import net.minecraft.core.Holder;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.network.chat.Component;
+import net.minecraft.resources.Identifier;
+import net.minecraft.util.Util;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
 import net.minecraft.world.item.enchantment.Enchantment;
 import net.minecraft.world.item.enchantment.ItemEnchantments;
 
@@ -27,6 +32,38 @@ import java.util.Optional;
  * section headers, theme/level coloring, and dynamic enchantment descriptions to item tooltips.
  */
 public class OverhauledTooltipFormatter implements EnchantmentTooltipFormatter {
+    private static final Identifier ID = Identifier.fromNamespaceAndPath(Constants.MOD_ID, "overhauled");
+
+    private static final List<ContextStyle> CONTEXT_STYLES = List.of(
+            ContextStyle.of(
+                    DynamicDescriptionFormatter.ModifierMetadata.style("theme")
+                            .syntax("<theme:text>")
+                            .description("Colors enclosed text using the enchantment's assigned Enchantment Theme color")
+                            .snippet("<theme:>", 1)
+                            .icon(johnsmith.enchantingoverhauled.item.Items.ENCHANTED_TOME::get)
+                            .build(),
+                    (style, arg) -> style
+            ),
+            ContextStyle.of(
+                    DynamicDescriptionFormatter.ModifierMetadata.style("level")
+                            .syntax("<level:text>")
+                            .description("Colors enclosed text according to the enchantment's active level tier")
+                            .snippet("<level:>", 1)
+                            .icon(() -> Items.EXPERIENCE_BOTTLE)
+                            .build(),
+                    (style, arg) -> style
+            )
+    );
+
+    @Override
+    public Identifier getId() {
+        return ID;
+    }
+
+    @Override
+    public Component getDisplayName() {
+        return Component.literal(Constants.MOD_NAME);
+    }
 
     @Override
     public boolean isEnabled() {
@@ -36,6 +73,19 @@ public class OverhauledTooltipFormatter implements EnchantmentTooltipFormatter {
     @Override
     public int getPriority() {
         return Config.TOOLTIP_FORMATTER_PRIORITY.get();
+    }
+
+    @Override
+    public List<ContextStyle> getContextStyles() {
+        return CONTEXT_STYLES;
+    }
+
+    @Override
+    public String getDescriptionKey(Identifier enchantmentId) {
+        if (enchantmentId == null) {
+            return "enchantment.unknown.description.precise";
+        }
+        return Util.makeDescriptionId("enchantment", enchantmentId) + ".description.precise";
     }
 
     @Override
@@ -54,6 +104,28 @@ public class OverhauledTooltipFormatter implements EnchantmentTooltipFormatter {
         tooltip.addAll(UIFormattingUtil.formatEnchantmentDescription(enchantment, level, obfuscate, Config.THEME_COLORING.get(), Config.LEVEL_COLORING_LEVEL.get()));
 
         return Optional.of(tooltip);
+    }
+
+    @Override
+    public List<Component> formatPreview(Holder<Enchantment> enchantment, int level, ItemStack itemStack, String rawDescriptionOverride) {
+        List<Component> tooltip = new ArrayList<>();
+        tooltip.add(UIFormattingUtil.formatEnchantmentName(
+                enchantment,
+                level,
+                false,
+                Config.THEME_COLORING.get(),
+                Config.LEVEL_COLORING_LEVEL.get(),
+                Config.SHOW_FIRST_LEVEL.get()
+        ));
+        tooltip.addAll(UIFormattingUtil.formatRawEnchantmentDescription(
+                enchantment,
+                level,
+                rawDescriptionOverride,
+                false,
+                Config.THEME_COLORING.get(),
+                Config.LEVEL_COLORING_LEVEL.get()
+        ));
+        return tooltip;
     }
 
     /**

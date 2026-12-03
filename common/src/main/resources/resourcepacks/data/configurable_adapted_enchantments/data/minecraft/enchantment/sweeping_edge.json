@@ -6,8 +6,9 @@
     "base": {
       "config": {
         "mod_id": "enchanting_overhauled",
+        "config_id": "enchantments",
         "category": "enchantment",
-        "group": "sweeping_edge",
+        "group": "sweeping_edge.cost.min",
         "property": "min_cost_base"
       },
       "fallback": 5
@@ -15,8 +16,9 @@
     "per_level_above_first": {
       "config": {
         "mod_id": "enchanting_overhauled",
+        "config_id": "enchantments",
         "category": "enchantment",
-        "group": "sweeping_edge",
+        "group": "sweeping_edge.cost.min",
         "property": "min_cost_per_level"
       },
       "fallback": 9
@@ -26,8 +28,9 @@
     "base": {
       "config": {
         "mod_id": "enchanting_overhauled",
+        "config_id": "enchantments",
         "category": "enchantment",
-        "group": "sweeping_edge",
+        "group": "sweeping_edge.cost.max",
         "property": "max_cost_base"
       },
       "fallback": 20
@@ -35,8 +38,9 @@
     "per_level_above_first": {
       "config": {
         "mod_id": "enchanting_overhauled",
+        "config_id": "enchantments",
         "category": "enchantment",
-        "group": "sweeping_edge",
+        "group": "sweeping_edge.cost.max",
         "property": "max_cost_per_level"
       },
       "fallback": 9
@@ -45,8 +49,9 @@
   "anvil_cost": {
     "config": {
       "mod_id": "enchanting_overhauled",
+      "config_id": "enchantments",
       "category": "enchantment",
-      "group": "sweeping_edge",
+      "group": "sweeping_edge.cost",
       "property": "anvil_cost"
     },
     "fallback": 4
@@ -54,8 +59,9 @@
   "slots": {
     "config": {
       "mod_id": "enchanting_overhauled",
+      "config_id": "enchantments",
       "category": "enchantment",
-      "group": "sweeping_edge",
+      "group": "sweeping_edge.applicability",
       "property": "slots"
     },
     "fallback": [
@@ -65,8 +71,9 @@
   "supported_items": {
     "config": {
       "mod_id": "enchanting_overhauled",
+      "config_id": "enchantments",
       "category": "enchantment",
-      "group": "sweeping_edge",
+      "group": "sweeping_edge.applicability",
       "property": "supported_items"
     },
     "fallback": "#minecraft:enchantable/sweeping"
@@ -74,6 +81,7 @@
   "weight": {
     "config": {
       "mod_id": "enchanting_overhauled",
+      "config_id": "enchantments",
       "category": "enchantment",
       "group": "sweeping_edge",
       "property": "weight"
@@ -83,6 +91,7 @@
   "max_level": {
     "config": {
       "mod_id": "enchanting_overhauled",
+      "config_id": "enchantments",
       "category": "enchantment",
       "group": "sweeping_edge",
       "property": "max_level"
@@ -100,15 +109,17 @@
             "numerator": {
               "per_level_config": {
                 "mod_id": "enchanting_overhauled",
+                "config_id": "enchantments",
                 "category": "enchantment",
-                "group": "sweeping_edge",
+                "group": "sweeping_edge.damage_ratio",
                 "property": "amount_value_numerator_per_level"
               },
               "per_level_default": 1.0,
               "base_config": {
                 "mod_id": "enchanting_overhauled",
+                "config_id": "enchantments",
                 "category": "enchantment",
-                "group": "sweeping_edge",
+                "group": "sweeping_edge.damage_ratio",
                 "property": "amount_value_numerator_base"
               },
               "base_default": 1.0,
@@ -117,15 +128,17 @@
             "denominator": {
               "per_level_config": {
                 "mod_id": "enchanting_overhauled",
+                "config_id": "enchantments",
                 "category": "enchantment",
-                "group": "sweeping_edge",
+                "group": "sweeping_edge.damage_ratio",
                 "property": "amount_value_denominator_per_level"
               },
               "per_level_default": 1.0,
               "base_config": {
                 "mod_id": "enchanting_overhauled",
+                "config_id": "enchantments",
                 "category": "enchantment",
-                "group": "sweeping_edge",
+                "group": "sweeping_edge.damage_ratio",
                 "property": "amount_value_denominator_base"
               },
               "base_default": 2.0,

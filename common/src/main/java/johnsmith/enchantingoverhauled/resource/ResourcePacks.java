@@ -1,6 +1,6 @@
 package johnsmith.enchantingoverhauled.resource;
 
-import johnsmith.configoverhauled.api.Property;
+import johnsmith.configoverhauled.api.core.property.Property;
 import johnsmith.enchantingoverhauled.Config;
 import johnsmith.enchantmentcore.api.config.PackInclusionType;
 import net.minecraft.util.StringRepresentable;

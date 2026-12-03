@@ -1,17 +1,61 @@
+### Added
+
+* **Aberrant Enchantment Warning Toggle**:
+
+    * Added a new `integration.school_validation.enable_aberrant_enchantment_warning` global configuration property (default `true`) allowing server administrators and singleplayer users to silence console and operator chat warnings for unassigned (Aberrant) enchantments during startup, datapack reload, and operator login.
+
+    * Multi-school conflict warnings remain active independently, and empty alert headers are suppressed when only Aberrant warnings are silenced.
+
+* **Client-Side Arcane Naming Configuration**:
+
+    * Added three client-side toggles under the `client` sub-config's `tooltips_and_naming.arcane_naming` group (all default `true`) to customize how `Enchanted Book`, `Enchanted Page`, `Enchanted Tome`, and flying book entities are named:
+
+        * `enable_theme_name_prefix`: Toggles Enchantment Theme name prefixes (e.g., `"Arcane"`, `"Alpine"`).
+
+        * `enable_school_name_suffix`: Toggles Magic School name suffixes (e.g., `"of Obliteration"`).
+
+        * `enable_aberrant_name_prefix`: Toggles the `"Aberrant"` prefix for unassigned (Aberrant) items and entities.
+
+    * Added the `item.enchanting_overhauled.named.themed_only` localization pattern (`"<Theme> <Base Name>"`) for when school suffixes or Aberrant prefixes are disabled while theme prefixes remain enabled.
+
+* **Enchantment Core 2.0.0 Designer & Description Editor Integration**:
+
+    * Registered Enchanting Overhauled's custom enchantment components, entity effects, spell-field effects, and value-importer targets (`enchantments` sub-config) with Enchantment Core's `DesignerRegistry` and `JavaDatagenRegistry`.
+
+    * Implemented `OverhauledTooltipFormatter` preview rendering, `Identifier`-based description key resolution, and custom tooltip style modifiers (`theme`, `curse`, `level`) so they appear in the Description Editor's token sidebar and live preview.
+
+* **Mirrored Protection Scaling Configuration**:
+
+    * Added mirrored `protection_numerator` (default `30.0`) and `protection_denominator` (default `40.0`) properties in the `enchantments` sub-config synced with Enchantment Core's protection scaling settings.
+
+### Changed
+
+* **Migrated to Config Overhauled 2.0.0 and Enchantment Core 2.0.0**:
+
+    * Updated required dependency versions to Config Overhauled `[2.0.0, 3.0.0)` and Enchantment Core `[2.0.0, 3.0.0)`.
+
+    * Removed the manual Fabric Mod Menu entrypoint in favor of Config Overhauled 2.0.0's automatic mod-screen integration.
+
+* **Redesigned Configuration Layout**:
+
+    * Split the configuration into four dedicated containers (`main`, `enchantments`, `client`, and `resources`) with mod introduction screens, category/sub-config manifests, item/block icons, nested sub-groups, search tags, dynamic dependent bounds, and `0.01` slider precision on `[0, 1]` probability settings.
+
+    * Moved the `Anvil` configuration group under `Stations` alongside `Enchanting Table`, `Enchant Menu`, and `Lectern`.
+
+    * Updated all configurable adapted enchantment datapack definitions to target the `"enchantments"` sub-config (`"config_id": "enchantments"`) and migrated config localization keys to Config Overhauled 2.0.0's hierarchical format.
+
+    * **Note:** Because config files and group paths were reorganized, existing `3.0.x` TOML customizations will not automatically migrate and should be reapplied in the new config screens/files.
+
+* **Rescaled Protection Enchantments**:
+
+    * Adjusted `Protection`, `Blast Protection`, `Fire Protection`, `Projectile Protection`, and `Feather Falling` scaling values to match the new `30/40` protection ratio defaults.
+
 ### Fixed
 
-* **NeoForge 1.21.1 Anvil Compatibility**:
+* **Fabric Spell-Field Data Transformer Parity**:
 
-    * Fixed a startup Mixin crash (`AnvilMenuMixin`) on NeoForge 1.21.1 (`21.1.x`) caused by NeoForge's `AnvilMenu#createResult` patch replacing `Enchantment#canEnchant` with `ItemStack#supportsEnchantment` and removing the `Items.ENCHANTED_BOOK` check.
+    * Registered spell-field `DataTransformerRegistry` properties in common initialization rather than only on Forge and NeoForge, fixing missing data-transformer registrations on Fabric.
 
-    * Removed the redundant `ItemStack#is` injection and split enchantment applicability checks into loader-specific mixins (`FabricAnvilMenuMixin`, `ForgeAnvilMenuMixin`, and `NeoForgeAnvilMenuMixin`) so a single build runs seamlessly on both Minecraft 1.21 and 1.21.1 across all loaders.
+* **Fabric Mod Description Formatting**:
 
-* **Forge MixinExtras Bundling**:
-
-    * Fixed a startup `ClassNotFoundException` (`com.llamalad7.mixinextras.injector.wrapoperation.Operation`) on Forge where MixinExtras is not bundled natively.
-
-    * Enabled Forge Jar-in-Jar (`jarJar`) to bundle `mixinextras-forge` `0.5.0` (`[0.5.0,)`) inside the published Forge artifact and updated `mixinextras-common` to `0.5.0` to match the declared `minVersion`.
-
-* **Fabric Minecraft Version Compatibility**:
-
-    * Fixed the `minecraft` dependency in `fabric.mod.json` being restricted to only the base Minecraft version instead of the full supported version range for the release.
+    * Fixed literal `\n` sequences appearing in the multiline mod description displayed in Fabric's Mod Menu.

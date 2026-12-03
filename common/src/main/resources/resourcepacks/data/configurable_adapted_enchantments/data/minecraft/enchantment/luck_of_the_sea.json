@@ -6,8 +6,9 @@
     "base": {
       "config": {
         "mod_id": "enchanting_overhauled",
+        "config_id": "enchantments",
         "category": "enchantment",
-        "group": "luck_of_the_sea",
+        "group": "luck_of_the_sea.cost.min",
         "property": "min_cost_base"
       },
       "fallback": 15
@@ -15,8 +16,9 @@
     "per_level_above_first": {
       "config": {
         "mod_id": "enchanting_overhauled",
+        "config_id": "enchantments",
         "category": "enchantment",
-        "group": "luck_of_the_sea",
+        "group": "luck_of_the_sea.cost.min",
         "property": "min_cost_per_level"
       },
       "fallback": 9
@@ -26,8 +28,9 @@
     "base": {
       "config": {
         "mod_id": "enchanting_overhauled",
+        "config_id": "enchantments",
         "category": "enchantment",
-        "group": "luck_of_the_sea",
+        "group": "luck_of_the_sea.cost.max",
         "property": "max_cost_base"
       },
       "fallback": 65
@@ -35,8 +38,9 @@
     "per_level_above_first": {
       "config": {
         "mod_id": "enchanting_overhauled",
+        "config_id": "enchantments",
         "category": "enchantment",
-        "group": "luck_of_the_sea",
+        "group": "luck_of_the_sea.cost.max",
         "property": "max_cost_per_level"
       },
       "fallback": 9
@@ -45,8 +49,9 @@
   "anvil_cost": {
     "config": {
       "mod_id": "enchanting_overhauled",
+      "config_id": "enchantments",
       "category": "enchantment",
-      "group": "luck_of_the_sea",
+      "group": "luck_of_the_sea.cost",
       "property": "anvil_cost"
     },
     "fallback": 4
@@ -54,8 +59,9 @@
   "slots": {
     "config": {
       "mod_id": "enchanting_overhauled",
+      "config_id": "enchantments",
       "category": "enchantment",
-      "group": "luck_of_the_sea",
+      "group": "luck_of_the_sea.applicability",
       "property": "slots"
     },
     "fallback": [
@@ -65,8 +71,9 @@
   "supported_items": {
     "config": {
       "mod_id": "enchanting_overhauled",
+      "config_id": "enchantments",
       "category": "enchantment",
-      "group": "luck_of_the_sea",
+      "group": "luck_of_the_sea.applicability",
       "property": "supported_items"
     },
     "fallback": "#minecraft:enchantable/fishing"
@@ -74,6 +81,7 @@
   "weight": {
     "config": {
       "mod_id": "enchanting_overhauled",
+      "config_id": "enchantments",
       "category": "enchantment",
       "group": "luck_of_the_sea",
       "property": "weight"
@@ -83,6 +91,7 @@
   "max_level": {
     "config": {
       "mod_id": "enchanting_overhauled",
+      "config_id": "enchantments",
       "category": "enchantment",
       "group": "luck_of_the_sea",
       "property": "max_level"
@@ -99,22 +108,25 @@
               "decrement_default": 0.5,
               "minimum_config": {
                 "mod_id": "enchanting_overhauled",
+                "config_id": "enchantments",
                 "category": "enchantment",
-                "group": "luck_of_the_sea",
+                "group": "luck_of_the_sea.fishing_luck",
                 "property": "value_value_minimum"
               },
               "minimum_default": 0.5,
               "base_config": {
                 "mod_id": "enchanting_overhauled",
+                "config_id": "enchantments",
                 "category": "enchantment",
-                "group": "luck_of_the_sea",
+                "group": "luck_of_the_sea.fishing_luck",
                 "property": "value_value_base"
               },
               "base_default": 1.5,
               "decrement_config": {
                 "mod_id": "enchanting_overhauled",
+                "config_id": "enchantments",
                 "category": "enchantment",
-                "group": "luck_of_the_sea",
+                "group": "luck_of_the_sea.fishing_luck",
                 "property": "value_value_decrement"
               },
               "type": "enchantment_core:configurable_diminishing_returns"

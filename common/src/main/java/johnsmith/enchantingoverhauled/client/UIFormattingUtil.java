@@ -93,20 +93,49 @@ public class UIFormattingUtil {
 
         if (descriptionString.isEmpty()) return new ArrayList<>();
 
+        return formatRawEnchantmentDescription(enchantment, level, descriptionString, obfuscate, themeMode, levelMode);
+    }
+
+    /**
+     * Formats an explicit raw description template string for an enchantment, resolving dynamic arguments,
+     * context style modifiers ({@code theme}, {@code level}), paragraph breaks, indentation, and wrapping.
+     */
+    public static List<Component> formatRawEnchantmentDescription(Holder<Enchantment> enchantment, int level, String rawDescription, boolean obfuscate, ColoringMode themeMode, ColoringMode levelMode) {
+        if (rawDescription == null || rawDescription.isEmpty()) return new ArrayList<>();
+
         Map<String, LevelBasedValue> args = enchantment.value().effects().get(EnchantmentEffectComponents.DESCRIPTION_ARGS);
+        int maxLevel = Math.max(1, enchantment.value().getMaxLevel());
 
         Style descStyle = Style.EMPTY.withColor(Config.DESCRIPTION_COLOR.get());
         if (obfuscate) {
             descStyle = descStyle.withFont(GALACTIC_FONT_DESCRIPTION);
         }
 
+        Map<String, StyleModifier> contextStyles = createContextStyleModifiers(enchantment, level, themeMode, levelMode);
+        int maxWidth = Config.DESCRIPTION_MAX_LINE_WIDTH.get();
+        int indentation = Config.DESCRIPTION_INDENTATION_DEPTH.get();
+
+        List<Component> lines = new ArrayList<>();
+        for (String paragraph : rawDescription.split("\\R", -1)) {
+            if (paragraph.isEmpty()) {
+                lines.add(Component.empty());
+                continue;
+            }
+            MutableComponent root = DynamicDescriptionFormatter.parseAndFormat(paragraph, level, maxLevel, args, descStyle, contextStyles);
+            lines.addAll(DynamicDescriptionFormatter.wrapRich(root, maxWidth, indentation));
+        }
+        return lines;
+    }
+
+    /**
+     * Creates Enchanting Overhauled's context-bound {@link StyleModifier} map ({@code theme} and {@code level})
+     * for the given enchantment and active level.
+     */
+    public static Map<String, StyleModifier> createContextStyleModifiers(Holder<Enchantment> enchantment, int level, ColoringMode themeMode, ColoringMode levelMode) {
         Map<String, StyleModifier> contextStyles = new HashMap<>();
         contextStyles.put("theme", (style, arg) -> style.withColor(getColor(enchantment, themeMode)));
         contextStyles.put("level", (style, arg) -> style.withColor(getLevelColor(enchantment, level, levelMode)));
-
-        MutableComponent root = DynamicDescriptionFormatter.parseAndFormat(descriptionString, level, enchantment.value().getMaxLevel(), args, descStyle, contextStyles);
-
-        return DynamicDescriptionFormatter.wrapRich(root, Config.DESCRIPTION_MAX_LINE_WIDTH.get(), Config.DESCRIPTION_INDENTATION_DEPTH.get());
+        return contextStyles;
     }
 
     /**

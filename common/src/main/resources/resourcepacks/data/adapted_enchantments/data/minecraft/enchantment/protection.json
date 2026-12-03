@@ -13,9 +13,9 @@
             "id": "protection.damage_protection",
             "value": {
               "type": "enchantment_core:diminishing_returns",
-              "base": 3.0,
+              "base": 4.0,
               "decrement": 1.0,
-              "minimum": 1.0
+              "minimum": 0.0
             }
           }
         },
