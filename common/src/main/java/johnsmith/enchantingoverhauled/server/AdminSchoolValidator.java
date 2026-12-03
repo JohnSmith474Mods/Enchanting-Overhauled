@@ -1,5 +1,6 @@
 package johnsmith.enchantingoverhauled.server;
 
+import johnsmith.enchantingoverhauled.Config;
 import johnsmith.enchantingoverhauled.Constants;
 import johnsmith.enchantingoverhauled.api.enchantment.school.MagicSchool;
 import johnsmith.enchantingoverhauled.api.enchantment.school.MagicSchools;
@@ -88,11 +89,15 @@ public final class AdminSchoolValidator {
         RegistryAccess registryAccess = server.registryAccess();
         ValidationReport report = evaluate(registryAccess);
 
-        if (!report.hasIssues()) {
+        boolean warnAberrant = Config.ENABLE_ABERRANT_ENCHANTMENT_WARNING.get();
+        boolean hasAberrantAlert = warnAberrant && !report.aberrantEnchantments().isEmpty();
+        boolean hasMultiSchoolAlert = !report.multiSchoolEnchantments().isEmpty();
+
+        if (!hasAberrantAlert && !hasMultiSchoolAlert) {
             return;
         }
 
-        if (!report.aberrantEnchantments().isEmpty()) {
+        if (hasAberrantAlert) {
             String listStr = report.aberrantEnchantments().stream()
                     .map(ResourceLocation::toString)
                     .collect(Collectors.joining(", "));
@@ -102,7 +107,7 @@ public final class AdminSchoolValidator {
                     listStr);
         }
 
-        if (!report.multiSchoolEnchantments().isEmpty()) {
+        if (hasMultiSchoolAlert) {
             String details = report.multiSchoolEnchantments().entrySet().stream()
                     .map(e -> e.getKey() + " -> " + e.getValue())
                     .collect(Collectors.joining("; "));
@@ -112,7 +117,10 @@ public final class AdminSchoolValidator {
                     details);
         }
 
-        List<Component> messages = buildAlertMessages(report);
+        List<Component> messages = buildAlertMessages(report, warnAberrant);
+        if (messages.isEmpty()) {
+            return;
+        }
         for (ServerPlayer player : server.getPlayerList().getPlayers()) {
             if (player.hasPermissions(2)) {
                 for (Component msg : messages) {
@@ -133,23 +141,31 @@ public final class AdminSchoolValidator {
         }
 
         ValidationReport report = evaluate(player.server.registryAccess());
-        if (!report.hasIssues()) {
+        boolean warnAberrant = Config.ENABLE_ABERRANT_ENCHANTMENT_WARNING.get();
+        List<Component> messages = buildAlertMessages(report, warnAberrant);
+        if (messages.isEmpty()) {
             return;
         }
 
-        for (Component msg : buildAlertMessages(report)) {
+        for (Component msg : messages) {
             player.sendSystemMessage(msg);
         }
     }
 
-    private static List<Component> buildAlertMessages(ValidationReport report) {
+    private static List<Component> buildAlertMessages(ValidationReport report, boolean includeAberrant) {
+        boolean showAberrant = includeAberrant && !report.aberrantEnchantments().isEmpty();
+        boolean showMultiSchool = !report.multiSchoolEnchantments().isEmpty();
+        if (!showAberrant && !showMultiSchool) {
+            return List.of();
+        }
+
         List<Component> messages = new ArrayList<>();
 
         MutableComponent header = Component.translatable("chat.enchanting_overhauled.school_validator.header")
                 .withStyle(ChatFormatting.GOLD, ChatFormatting.BOLD);
         messages.add(header);
 
-        if (!report.aberrantEnchantments().isEmpty()) {
+        if (showAberrant) {
             String ids = report.aberrantEnchantments().stream()
                     .map(ResourceLocation::toString)
                     .collect(Collectors.joining(", "));
@@ -161,7 +177,7 @@ public final class AdminSchoolValidator {
             messages.add(aberrantMsg);
         }
 
-        if (!report.multiSchoolEnchantments().isEmpty()) {
+        if (showMultiSchool) {
             String conflicts = report.multiSchoolEnchantments().entrySet().stream()
                     .map(e -> e.getKey() + " ("
                             + e.getValue().stream().map(ResourceLocation::toString).collect(Collectors.joining(" & "))
