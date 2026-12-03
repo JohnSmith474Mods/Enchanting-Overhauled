@@ -32,7 +32,7 @@ public class Protection {
             Enchantment.enchantment(Protection.DEFINITION.apply(context))
                     .withEffect(
                             EnchantmentEffectComponents.DAMAGE_PROTECTION,
-                            new AddValue(new PointerValue("protection.damage_protection", new DiminishingReturnsValue(3.F, 1.F, 1.F))),
+                            new AddValue(new PointerValue("protection.damage_protection", new DiminishingReturnsValue(4.F, 1.F, 0.F))),
                             DamageSourceCondition.hasDamageSource(DamageSourcePredicate.Builder.damageType().tag(TagPredicate.isNot(context.lookup(Registries.DAMAGE_TYPE), DamageTypeTags.BYPASSES_INVULNERABILITY)))
                     )
                     .build(AdaptedEnchantments.PROTECTION.identifier());

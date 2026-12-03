@@ -72,9 +72,9 @@ public record AiSpellField(
 
     /**
      * Lazily initialized codec so referencing {@code AiSpellField.CODEC} during Forge's
-     * {@code DataPackRegistryEvent.NewRegistry} does not prematurely trigger
-     * {@link SpellFieldComponent} class initialization before {@code NewRegistryEvent.fill()}
-     * populates Enchantment Core's custom registry suppliers.
+     * {@code DataPackRegistryEvent.NewRegistry} or NeoForge's {@code NewDatapackRegistryEvent}
+     * does not prematurely trigger {@link SpellFieldComponent} class initialization before
+     * {@code NewRegistryEvent.fill()} populates Enchantment Core's custom registry suppliers.
      */
     public static final Codec<AiSpellField> CODEC = Codec.lazyInitialized(() -> RecordCodecBuilder.create(instance -> instance.group(
             Codec.INT.optionalFieldOf("weight", 10).forGetter(AiSpellField::weight),

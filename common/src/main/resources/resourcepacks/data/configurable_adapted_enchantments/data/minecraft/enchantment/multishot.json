@@ -6,8 +6,9 @@
     "base": {
       "config": {
         "mod_id": "enchanting_overhauled",
+        "config_id": "enchantments",
         "category": "enchantment",
-        "group": "multishot",
+        "group": "multishot.cost.min",
         "property": "min_cost_base"
       },
       "fallback": 20
@@ -15,8 +16,9 @@
     "per_level_above_first": {
       "config": {
         "mod_id": "enchanting_overhauled",
+        "config_id": "enchantments",
         "category": "enchantment",
-        "group": "multishot",
+        "group": "multishot.cost.min",
         "property": "min_cost_per_level"
       },
       "fallback": 0
@@ -26,8 +28,9 @@
     "base": {
       "config": {
         "mod_id": "enchanting_overhauled",
+        "config_id": "enchantments",
         "category": "enchantment",
-        "group": "multishot",
+        "group": "multishot.cost.max",
         "property": "max_cost_base"
       },
       "fallback": 50
@@ -35,8 +38,9 @@
     "per_level_above_first": {
       "config": {
         "mod_id": "enchanting_overhauled",
+        "config_id": "enchantments",
         "category": "enchantment",
-        "group": "multishot",
+        "group": "multishot.cost.max",
         "property": "max_cost_per_level"
       },
       "fallback": 0
@@ -45,8 +49,9 @@
   "anvil_cost": {
     "config": {
       "mod_id": "enchanting_overhauled",
+      "config_id": "enchantments",
       "category": "enchantment",
-      "group": "multishot",
+      "group": "multishot.cost",
       "property": "anvil_cost"
     },
     "fallback": 4
@@ -54,8 +59,9 @@
   "slots": {
     "config": {
       "mod_id": "enchanting_overhauled",
+      "config_id": "enchantments",
       "category": "enchantment",
-      "group": "multishot",
+      "group": "multishot.applicability",
       "property": "slots"
     },
     "fallback": [
@@ -65,8 +71,9 @@
   "supported_items": {
     "config": {
       "mod_id": "enchanting_overhauled",
+      "config_id": "enchantments",
       "category": "enchantment",
-      "group": "multishot",
+      "group": "multishot.applicability",
       "property": "supported_items"
     },
     "fallback": "#enchanting_overhauled:enchantable/all_ranged"
@@ -74,6 +81,7 @@
   "weight": {
     "config": {
       "mod_id": "enchanting_overhauled",
+      "config_id": "enchantments",
       "category": "enchantment",
       "group": "multishot",
       "property": "weight"
@@ -83,6 +91,7 @@
   "max_level": {
     "config": {
       "mod_id": "enchanting_overhauled",
+      "config_id": "enchantments",
       "category": "enchantment",
       "group": "multishot",
       "property": "max_level"
@@ -98,29 +107,33 @@
             "value": {
               "offset_config": {
                 "mod_id": "enchanting_overhauled",
+                "config_id": "enchantments",
                 "category": "enchantment",
-                "group": "multishot",
+                "group": "multishot.projectile_count",
                 "property": "value_value_offset"
               },
               "offset_default": 1.0,
               "level_offset_config": {
                 "mod_id": "enchanting_overhauled",
+                "config_id": "enchantments",
                 "category": "enchantment",
-                "group": "multishot",
+                "group": "multishot.projectile_count",
                 "property": "value_value_level_offset"
               },
               "level_offset_default": 0.0,
               "scale_config": {
                 "mod_id": "enchanting_overhauled",
+                "config_id": "enchantments",
                 "category": "enchantment",
-                "group": "multishot",
+                "group": "multishot.projectile_count",
                 "property": "value_value_scale"
               },
               "scale_default": 1.0,
               "power_config": {
                 "mod_id": "enchanting_overhauled",
+                "config_id": "enchantments",
                 "category": "enchantment",
-                "group": "multishot",
+                "group": "multishot.projectile_count",
                 "property": "value_value_power"
               },
               "power_default": 1.0,
@@ -156,29 +169,33 @@
             "value": {
               "offset_config": {
                 "mod_id": "enchanting_overhauled",
+                "config_id": "enchantments",
                 "category": "enchantment",
-                "group": "multishot",
+                "group": "multishot.projectile_spread",
                 "property": "value_2_value_offset"
               },
               "offset_default": 25.0,
               "level_offset_config": {
                 "mod_id": "enchanting_overhauled",
+                "config_id": "enchantments",
                 "category": "enchantment",
-                "group": "multishot",
+                "group": "multishot.projectile_spread",
                 "property": "value_2_value_level_offset"
               },
               "level_offset_default": 0.0,
               "scale_config": {
                 "mod_id": "enchanting_overhauled",
+                "config_id": "enchantments",
                 "category": "enchantment",
-                "group": "multishot",
+                "group": "multishot.projectile_spread",
                 "property": "value_2_value_scale"
               },
               "scale_default": -5.0,
               "power_config": {
                 "mod_id": "enchanting_overhauled",
+                "config_id": "enchantments",
                 "category": "enchantment",
-                "group": "multishot",
+                "group": "multishot.projectile_spread",
                 "property": "value_2_value_power"
               },
               "power_default": 1.0,

@@ -34,9 +34,9 @@
             "id": "blast_protection.damage_protection",
             "value": {
               "type": "enchantment_core:diminishing_returns",
-              "base": 6.0,
+              "base": 8.0,
               "decrement": 2.0,
-              "minimum": 2.0
+              "minimum": 0.0
             }
           }
         },

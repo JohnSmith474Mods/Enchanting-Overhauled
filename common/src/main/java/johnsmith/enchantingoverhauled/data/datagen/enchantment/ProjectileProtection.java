@@ -32,7 +32,7 @@ public class ProjectileProtection {
             Enchantment.enchantment(ProjectileProtection.DEFINITION.apply(context))
                     .withEffect(
                             EnchantmentEffectComponents.DAMAGE_PROTECTION,
-                            new AddValue(new PointerValue("projectile_protection.damage_protection", new DiminishingReturnsValue(6.F, 2.F, 2.F))),
+                            new AddValue(new PointerValue("projectile_protection.damage_protection", new DiminishingReturnsValue(8.F, 2.F, 0.F))),
                             DamageSourceCondition.hasDamageSource(DamageSourcePredicate.Builder.damageType().tag(TagPredicate.is(context.lookup(Registries.DAMAGE_TYPE), DamageTypeTags.IS_PROJECTILE)).tag(TagPredicate.isNot(context.lookup(Registries.DAMAGE_TYPE), DamageTypeTags.BYPASSES_INVULNERABILITY)))
                     )
                     .build(AdaptedEnchantments.PROJECTILE_PROTECTION.identifier());

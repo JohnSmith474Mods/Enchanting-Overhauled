@@ -50,7 +50,7 @@ public class FireProtection {
             Enchantment.enchantment(FireProtection.DEFINITION.apply(context))
                     .withEffect(
                             EnchantmentEffectComponents.DAMAGE_PROTECTION,
-                            new AddValue(new PointerValue("fire_protection.damage_protection", new DiminishingReturnsValue(6.F, 2.F, 2.F))),
+                            new AddValue(new PointerValue("fire_protection.damage_protection", new DiminishingReturnsValue(8.F, 2.F, 0.F))),
                             DamageSourceCondition.hasDamageSource(DamageSourcePredicate.Builder.damageType().tag(TagPredicate.is(context.lookup(Registries.DAMAGE_TYPE), DamageTypeTags.IS_FIRE)).tag(TagPredicate.isNot(context.lookup(Registries.DAMAGE_TYPE), DamageTypeTags.BYPASSES_INVULNERABILITY)))
                     )
                     .withEffect(EnchantmentEffectComponents.ATTRIBUTES, FireProtection.EFFECT)

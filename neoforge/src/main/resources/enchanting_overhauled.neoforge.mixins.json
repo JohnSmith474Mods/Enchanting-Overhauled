@@ -7,7 +7,6 @@
     "minVersion": "0.5.0"
   },
   "mixins": [
-    "entity.player.CommonPlayerMixin",
     "entity.player.PlayerMixin",
     "menu.NeoForgeAnvilMenuMixin"
   ],

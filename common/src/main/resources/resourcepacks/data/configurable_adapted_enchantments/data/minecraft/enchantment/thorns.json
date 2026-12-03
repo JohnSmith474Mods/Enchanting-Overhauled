@@ -6,8 +6,9 @@
     "base": {
       "config": {
         "mod_id": "enchanting_overhauled",
+        "config_id": "enchantments",
         "category": "enchantment",
-        "group": "thorns",
+        "group": "thorns.cost.min",
         "property": "min_cost_base"
       },
       "fallback": 10
@@ -15,8 +16,9 @@
     "per_level_above_first": {
       "config": {
         "mod_id": "enchanting_overhauled",
+        "config_id": "enchantments",
         "category": "enchantment",
-        "group": "thorns",
+        "group": "thorns.cost.min",
         "property": "min_cost_per_level"
       },
       "fallback": 20
@@ -26,8 +28,9 @@
     "base": {
       "config": {
         "mod_id": "enchanting_overhauled",
+        "config_id": "enchantments",
         "category": "enchantment",
-        "group": "thorns",
+        "group": "thorns.cost.max",
         "property": "max_cost_base"
       },
       "fallback": 60
@@ -35,8 +38,9 @@
     "per_level_above_first": {
       "config": {
         "mod_id": "enchanting_overhauled",
+        "config_id": "enchantments",
         "category": "enchantment",
-        "group": "thorns",
+        "group": "thorns.cost.max",
         "property": "max_cost_per_level"
       },
       "fallback": 20
@@ -45,8 +49,9 @@
   "anvil_cost": {
     "config": {
       "mod_id": "enchanting_overhauled",
+      "config_id": "enchantments",
       "category": "enchantment",
-      "group": "thorns",
+      "group": "thorns.cost",
       "property": "anvil_cost"
     },
     "fallback": 8
@@ -54,8 +59,9 @@
   "slots": {
     "config": {
       "mod_id": "enchanting_overhauled",
+      "config_id": "enchantments",
       "category": "enchantment",
-      "group": "thorns",
+      "group": "thorns.applicability",
       "property": "slots"
     },
     "fallback": [
@@ -65,8 +71,9 @@
   "supported_items": {
     "config": {
       "mod_id": "enchanting_overhauled",
+      "config_id": "enchantments",
       "category": "enchantment",
-      "group": "thorns",
+      "group": "thorns.applicability",
       "property": "supported_items"
     },
     "fallback": "#minecraft:enchantable/armor"
@@ -74,8 +81,9 @@
   "primary_items": {
     "config": {
       "mod_id": "enchanting_overhauled",
+      "config_id": "enchantments",
       "category": "enchantment",
-      "group": "thorns",
+      "group": "thorns.applicability",
       "property": "primary_items"
     },
     "fallback": "#minecraft:enchantable/chest_armor"
@@ -83,6 +91,7 @@
   "weight": {
     "config": {
       "mod_id": "enchanting_overhauled",
+      "config_id": "enchantments",
       "category": "enchantment",
       "group": "thorns",
       "property": "weight"
@@ -92,6 +101,7 @@
   "max_level": {
     "config": {
       "mod_id": "enchanting_overhauled",
+      "config_id": "enchantments",
       "category": "enchantment",
       "group": "thorns",
       "property": "max_level"

@@ -5,6 +5,9 @@ import johnsmith.enchantingoverhauled.api.enchantment.recipe.EnchantRecipes;
 import johnsmith.enchantingoverhauled.api.enchantment.school.MagicSchools;
 import johnsmith.enchantingoverhauled.api.enchantment.spellfield.AiSpellFields;
 import johnsmith.enchantingoverhauled.api.enchantment.theme.EnchantmentThemes;
+import johnsmith.enchantingoverhauled.item.enchantment.spellfield.SpellFieldEffects;
+
+import johnsmith.enchantmentcore.api.registry.ValueImporterRegistry;
 
 /**
  * The common entry point for Enchanting Overhauled.
@@ -15,6 +18,10 @@ import johnsmith.enchantingoverhauled.api.enchantment.theme.EnchantmentThemes;
  */
 public final class Common {
     public static void initialize() {
+        Config.MANAGER.init();
+        ValueImporterRegistry.registerTargetConfigId(Constants.MOD_ID, Config.ENCHANTMENTS_CONFIG.id());
+        SpellFieldEffects.registerDataTransformerProperties();
+
         EnchantmentThemes.initialize();
         MagicSchools.initialize();
         EnchantRecipes.initialize();

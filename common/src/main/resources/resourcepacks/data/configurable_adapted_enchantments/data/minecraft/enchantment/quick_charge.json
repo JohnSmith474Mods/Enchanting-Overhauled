@@ -6,8 +6,9 @@
     "base": {
       "config": {
         "mod_id": "enchanting_overhauled",
+        "config_id": "enchantments",
         "category": "enchantment",
-        "group": "quick_charge",
+        "group": "quick_charge.cost.min",
         "property": "min_cost_base"
       },
       "fallback": 12
@@ -15,8 +16,9 @@
     "per_level_above_first": {
       "config": {
         "mod_id": "enchanting_overhauled",
+        "config_id": "enchantments",
         "category": "enchantment",
-        "group": "quick_charge",
+        "group": "quick_charge.cost.min",
         "property": "min_cost_per_level"
       },
       "fallback": 20
@@ -26,8 +28,9 @@
     "base": {
       "config": {
         "mod_id": "enchanting_overhauled",
+        "config_id": "enchantments",
         "category": "enchantment",
-        "group": "quick_charge",
+        "group": "quick_charge.cost.max",
         "property": "max_cost_base"
       },
       "fallback": 50
@@ -35,8 +38,9 @@
     "per_level_above_first": {
       "config": {
         "mod_id": "enchanting_overhauled",
+        "config_id": "enchantments",
         "category": "enchantment",
-        "group": "quick_charge",
+        "group": "quick_charge.cost.max",
         "property": "max_cost_per_level"
       },
       "fallback": 0
@@ -45,8 +49,9 @@
   "anvil_cost": {
     "config": {
       "mod_id": "enchanting_overhauled",
+      "config_id": "enchantments",
       "category": "enchantment",
-      "group": "quick_charge",
+      "group": "quick_charge.cost",
       "property": "anvil_cost"
     },
     "fallback": 2
@@ -54,8 +59,9 @@
   "slots": {
     "config": {
       "mod_id": "enchanting_overhauled",
+      "config_id": "enchantments",
       "category": "enchantment",
-      "group": "quick_charge",
+      "group": "quick_charge.applicability",
       "property": "slots"
     },
     "fallback": [
@@ -66,8 +72,9 @@
   "supported_items": {
     "config": {
       "mod_id": "enchanting_overhauled",
+      "config_id": "enchantments",
       "category": "enchantment",
-      "group": "quick_charge",
+      "group": "quick_charge.applicability",
       "property": "supported_items"
     },
     "fallback": "#enchanting_overhauled:enchantable/all_ranged"
@@ -75,6 +82,7 @@
   "weight": {
     "config": {
       "mod_id": "enchanting_overhauled",
+      "config_id": "enchantments",
       "category": "enchantment",
       "group": "quick_charge",
       "property": "weight"
@@ -84,6 +92,7 @@
   "max_level": {
     "config": {
       "mod_id": "enchanting_overhauled",
+      "config_id": "enchantments",
       "category": "enchantment",
       "group": "quick_charge",
       "property": "max_level"

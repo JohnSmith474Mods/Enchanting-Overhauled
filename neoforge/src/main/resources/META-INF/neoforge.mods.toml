@@ -22,7 +22,7 @@ config = "${mod_id}.neoforge.mixins.json"
 modId = "neoforge"
 type = "required"
 mandatory = true
-versionRange = "${neoforge_loader_version_range}"
+versionRange = "[${neoforge_version},)"
 ordering = "NONE"
 side = "BOTH"
 [[dependencies.${mod_id}]]

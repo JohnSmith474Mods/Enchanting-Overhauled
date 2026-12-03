@@ -6,8 +6,9 @@
     "base": {
       "config": {
         "mod_id": "enchanting_overhauled",
+        "config_id": "enchantments",
         "category": "enchantment",
-        "group": "fire_aspect",
+        "group": "fire_aspect.cost.min",
         "property": "min_cost_base"
       },
       "fallback": 10
@@ -15,8 +16,9 @@
     "per_level_above_first": {
       "config": {
         "mod_id": "enchanting_overhauled",
+        "config_id": "enchantments",
         "category": "enchantment",
-        "group": "fire_aspect",
+        "group": "fire_aspect.cost.min",
         "property": "min_cost_per_level"
       },
       "fallback": 20
@@ -26,8 +28,9 @@
     "base": {
       "config": {
         "mod_id": "enchanting_overhauled",
+        "config_id": "enchantments",
         "category": "enchantment",
-        "group": "fire_aspect",
+        "group": "fire_aspect.cost.max",
         "property": "max_cost_base"
       },
       "fallback": 60
@@ -35,8 +38,9 @@
     "per_level_above_first": {
       "config": {
         "mod_id": "enchanting_overhauled",
+        "config_id": "enchantments",
         "category": "enchantment",
-        "group": "fire_aspect",
+        "group": "fire_aspect.cost.max",
         "property": "max_cost_per_level"
       },
       "fallback": 20
@@ -45,8 +49,9 @@
   "anvil_cost": {
     "config": {
       "mod_id": "enchanting_overhauled",
+      "config_id": "enchantments",
       "category": "enchantment",
-      "group": "fire_aspect",
+      "group": "fire_aspect.cost",
       "property": "anvil_cost"
     },
     "fallback": 4
@@ -54,8 +59,9 @@
   "slots": {
     "config": {
       "mod_id": "enchanting_overhauled",
+      "config_id": "enchantments",
       "category": "enchantment",
-      "group": "fire_aspect",
+      "group": "fire_aspect.applicability",
       "property": "slots"
     },
     "fallback": [
@@ -65,8 +71,9 @@
   "supported_items": {
     "config": {
       "mod_id": "enchanting_overhauled",
+      "config_id": "enchantments",
       "category": "enchantment",
-      "group": "fire_aspect",
+      "group": "fire_aspect.applicability",
       "property": "supported_items"
     },
     "fallback": "#minecraft:enchantable/fire_aspect"
@@ -74,8 +81,9 @@
   "primary_items": {
     "config": {
       "mod_id": "enchanting_overhauled",
+      "config_id": "enchantments",
       "category": "enchantment",
-      "group": "fire_aspect",
+      "group": "fire_aspect.applicability",
       "property": "primary_items"
     },
     "fallback": "#minecraft:enchantable/melee_weapon"
@@ -83,6 +91,7 @@
   "weight": {
     "config": {
       "mod_id": "enchanting_overhauled",
+      "config_id": "enchantments",
       "category": "enchantment",
       "group": "fire_aspect",
       "property": "weight"
@@ -92,6 +101,7 @@
   "max_level": {
     "config": {
       "mod_id": "enchanting_overhauled",
+      "config_id": "enchantments",
       "category": "enchantment",
       "group": "fire_aspect",
       "property": "max_level"
@@ -110,22 +120,25 @@
               "decrement_default": 1.0,
               "minimum_config": {
                 "mod_id": "enchanting_overhauled",
+                "config_id": "enchantments",
                 "category": "enchantment",
-                "group": "fire_aspect",
+                "group": "fire_aspect.ignite",
                 "property": "duration_value_minimum"
               },
               "minimum_default": 2.0,
               "base_config": {
                 "mod_id": "enchanting_overhauled",
+                "config_id": "enchantments",
                 "category": "enchantment",
-                "group": "fire_aspect",
+                "group": "fire_aspect.ignite",
                 "property": "duration_value_base"
               },
               "base_default": 5.0,
               "decrement_config": {
                 "mod_id": "enchanting_overhauled",
+                "config_id": "enchantments",
                 "category": "enchantment",
-                "group": "fire_aspect",
+                "group": "fire_aspect.ignite",
                 "property": "duration_value_decrement"
               },
               "type": "enchantment_core:configurable_diminishing_returns"

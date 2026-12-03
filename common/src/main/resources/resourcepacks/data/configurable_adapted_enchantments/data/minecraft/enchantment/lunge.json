@@ -5,8 +5,9 @@
   "supported_items": {
     "config": {
       "mod_id": "enchanting_overhauled",
+      "config_id": "enchantments",
       "category": "enchantment",
-      "group": "lunge",
+      "group": "lunge.applicability",
       "property": "supported_items"
     },
     "fallback": "#minecraft:enchantable/lunge"
@@ -14,6 +15,7 @@
   "weight": {
     "config": {
       "mod_id": "enchanting_overhauled",
+      "config_id": "enchantments",
       "category": "enchantment",
       "group": "lunge",
       "property": "weight"
@@ -23,6 +25,7 @@
   "max_level": {
     "config": {
       "mod_id": "enchanting_overhauled",
+      "config_id": "enchantments",
       "category": "enchantment",
       "group": "lunge",
       "property": "max_level"
@@ -33,8 +36,9 @@
     "base": {
       "config": {
         "mod_id": "enchanting_overhauled",
+        "config_id": "enchantments",
         "category": "enchantment",
-        "group": "lunge",
+        "group": "lunge.cost.min",
         "property": "min_cost_base"
       },
       "fallback": 5
@@ -42,8 +46,9 @@
     "per_level_above_first": {
       "config": {
         "mod_id": "enchanting_overhauled",
+        "config_id": "enchantments",
         "category": "enchantment",
-        "group": "lunge",
+        "group": "lunge.cost.min",
         "property": "min_cost_per_level"
       },
       "fallback": 8
@@ -53,8 +58,9 @@
     "base": {
       "config": {
         "mod_id": "enchanting_overhauled",
+        "config_id": "enchantments",
         "category": "enchantment",
-        "group": "lunge",
+        "group": "lunge.cost.max",
         "property": "max_cost_base"
       },
       "fallback": 25
@@ -62,8 +68,9 @@
     "per_level_above_first": {
       "config": {
         "mod_id": "enchanting_overhauled",
+        "config_id": "enchantments",
         "category": "enchantment",
-        "group": "lunge",
+        "group": "lunge.cost.max",
         "property": "max_cost_per_level"
       },
       "fallback": 8
@@ -72,8 +79,9 @@
   "anvil_cost": {
     "config": {
       "mod_id": "enchanting_overhauled",
+      "config_id": "enchantments",
       "category": "enchantment",
-      "group": "lunge",
+      "group": "lunge.cost",
       "property": "anvil_cost"
     },
     "fallback": 2
@@ -81,8 +89,9 @@
   "slots": {
     "config": {
       "mod_id": "enchanting_overhauled",
+      "config_id": "enchantments",
       "category": "enchantment",
-      "group": "lunge",
+      "group": "lunge.applicability",
       "property": "slots"
     },
     "fallback": [
@@ -108,22 +117,25 @@
                 "value": {
                   "base_config": {
                     "mod_id": "enchanting_overhauled",
+                    "config_id": "enchantments",
                     "category": "enchantment",
-                    "group": "lunge",
+                    "group": "lunge.exhaustion",
                     "property": "amount_2_value_base"
                   },
                   "base_default": 6.0,
                   "decrement_config": {
                     "mod_id": "enchanting_overhauled",
+                    "config_id": "enchantments",
                     "category": "enchantment",
-                    "group": "lunge",
+                    "group": "lunge.exhaustion",
                     "property": "amount_2_value_decrement"
                   },
                   "decrement_default": 2.0,
                   "minimum_config": {
                     "mod_id": "enchanting_overhauled",
+                    "config_id": "enchantments",
                     "category": "enchantment",
-                    "group": "lunge",
+                    "group": "lunge.exhaustion",
                     "property": "amount_2_value_minimum"
                   },
                   "minimum_default": 2.0,
@@ -149,22 +161,25 @@
                 "value": {
                   "base_config": {
                     "mod_id": "enchanting_overhauled",
+                    "config_id": "enchantments",
                     "category": "enchantment",
-                    "group": "lunge",
+                    "group": "lunge.impulse",
                     "property": "value_base"
                   },
                   "base_default": 0.687,
                   "decrement_config": {
                     "mod_id": "enchanting_overhauled",
+                    "config_id": "enchantments",
                     "category": "enchantment",
-                    "group": "lunge",
+                    "group": "lunge.impulse",
                     "property": "value_decrement"
                   },
                   "decrement_default": 0.229,
                   "minimum_config": {
                     "mod_id": "enchanting_overhauled",
+                    "config_id": "enchantments",
                     "category": "enchantment",
-                    "group": "lunge",
+                    "group": "lunge.impulse",
                     "property": "value_minimum"
                   },
                   "minimum_default": 0.229,

@@ -6,8 +6,9 @@
     "base": {
       "config": {
         "mod_id": "enchanting_overhauled",
+        "config_id": "enchantments",
         "category": "enchantment",
-        "group": "blast_protection",
+        "group": "blast_protection.cost.min",
         "property": "min_cost_base"
       },
       "fallback": 5
@@ -15,8 +16,9 @@
     "per_level_above_first": {
       "config": {
         "mod_id": "enchanting_overhauled",
+        "config_id": "enchantments",
         "category": "enchantment",
-        "group": "blast_protection",
+        "group": "blast_protection.cost.min",
         "property": "min_cost_per_level"
       },
       "fallback": 8
@@ -26,8 +28,9 @@
     "base": {
       "config": {
         "mod_id": "enchanting_overhauled",
+        "config_id": "enchantments",
         "category": "enchantment",
-        "group": "blast_protection",
+        "group": "blast_protection.cost.max",
         "property": "max_cost_base"
       },
       "fallback": 13
@@ -35,8 +38,9 @@
     "per_level_above_first": {
       "config": {
         "mod_id": "enchanting_overhauled",
+        "config_id": "enchantments",
         "category": "enchantment",
-        "group": "blast_protection",
+        "group": "blast_protection.cost.max",
         "property": "max_cost_per_level"
       },
       "fallback": 8
@@ -45,8 +49,9 @@
   "anvil_cost": {
     "config": {
       "mod_id": "enchanting_overhauled",
+      "config_id": "enchantments",
       "category": "enchantment",
-      "group": "blast_protection",
+      "group": "blast_protection.cost",
       "property": "anvil_cost"
     },
     "fallback": 4
@@ -54,8 +59,9 @@
   "slots": {
     "config": {
       "mod_id": "enchanting_overhauled",
+      "config_id": "enchantments",
       "category": "enchantment",
-      "group": "blast_protection",
+      "group": "blast_protection.applicability",
       "property": "slots"
     },
     "fallback": [
@@ -65,8 +71,9 @@
   "supported_items": {
     "config": {
       "mod_id": "enchanting_overhauled",
+      "config_id": "enchantments",
       "category": "enchantment",
-      "group": "blast_protection",
+      "group": "blast_protection.applicability",
       "property": "supported_items"
     },
     "fallback": "#minecraft:chest_armor"
@@ -74,6 +81,7 @@
   "weight": {
     "config": {
       "mod_id": "enchanting_overhauled",
+      "config_id": "enchantments",
       "category": "enchantment",
       "group": "blast_protection",
       "property": "weight"
@@ -83,6 +91,7 @@
   "max_level": {
     "config": {
       "mod_id": "enchanting_overhauled",
+      "config_id": "enchantments",
       "category": "enchantment",
       "group": "blast_protection",
       "property": "max_level"
@@ -120,22 +129,25 @@
               "decrement_default": 2.0,
               "minimum_config": {
                 "mod_id": "enchanting_overhauled",
+                "config_id": "enchantments",
                 "category": "enchantment",
-                "group": "blast_protection",
+                "group": "blast_protection.damage_protection",
                 "property": "value_value_minimum"
               },
-              "minimum_default": 2.0,
+              "minimum_default": 0.0,
               "base_config": {
                 "mod_id": "enchanting_overhauled",
+                "config_id": "enchantments",
                 "category": "enchantment",
-                "group": "blast_protection",
+                "group": "blast_protection.damage_protection",
                 "property": "value_value_base"
               },
-              "base_default": 6.0,
+              "base_default": 8.0,
               "decrement_config": {
                 "mod_id": "enchanting_overhauled",
+                "config_id": "enchantments",
                 "category": "enchantment",
-                "group": "blast_protection",
+                "group": "blast_protection.damage_protection",
                 "property": "value_value_decrement"
               },
               "type": "enchantment_core:configurable_diminishing_returns"
