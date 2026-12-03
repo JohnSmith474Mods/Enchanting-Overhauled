@@ -36,10 +36,12 @@ public final class Config {
     private static final Group ENTITY = GLOBAL.define("entity");
     private static final Group EXPERIENCE = GLOBAL.define("experience");
     public static final Group RESOURCE = GLOBAL.define("resource");
+    private static final Group SCHOOL_VALIDATION = GLOBAL.define("school_validation");
 
     private static final Group ENCHANT_SCREEN = CLIENT.define("enchant_screen");
     private static final Group SCRIBE_SCREEN = CLIENT.define("scribe_screen");
     private static final Group TOOLTIP_FORMATTING = CLIENT.define("tooltip_formatting");
+    private static final Group ARCANE_NAMING = CLIENT.define("arcane_naming");
 
     private static final Group OVERRIDE = ENCHANTMENT.define("override");
     private static final Group TOOLTIP_MODIFICATION = ENCHANTMENT.define("tooltip_modification");
@@ -482,6 +484,14 @@ public final class Config {
     public static final Property<PackInclusionType> ENCHANTABLE_POTIONS_DATA_INCLUSION_TYPE = DataPacks.ENCHANTABLE_POTIONS.register();
     // endregion
 
+    // region School Validation Properties
+    public static final Property<Boolean> ENABLE_ABERRANT_ENCHANTMENT_WARNING = SCHOOL_VALIDATION.define("enable_aberrant_enchantment_warning")
+            .globalSide()
+            .asBoolean(true)
+            .withComment("Whether operators and the server console are warned about unassigned (Aberrant) enchantments on startup, reload, and login.")
+            .register();
+    // endregion
+
     // region Enchant Screen Properties
     public static final Property<Boolean> USE_PLAIN_BACKGROUND = ENCHANT_SCREEN.define("use_plain_background")
             .clientSide()
@@ -612,6 +622,26 @@ public final class Config {
             .clientSide()
             .asInteger(2, 0, 10)
             .withComment("The indentation depth for enchantment descriptions.")
+            .register();
+    // endregion
+
+    // region Arcane Naming Properties
+    public static final Property<Boolean> ENABLE_THEME_NAME_PREFIX = ARCANE_NAMING.define("enable_theme_name_prefix")
+            .clientSide()
+            .asBoolean(true)
+            .withComment("Whether arcane items and flying book entities display their Enchantment Theme as a name prefix (e.g., \"Arcane\", \"Alpine\").")
+            .register();
+
+    public static final Property<Boolean> ENABLE_SCHOOL_NAME_SUFFIX = ARCANE_NAMING.define("enable_school_name_suffix")
+            .clientSide()
+            .asBoolean(true)
+            .withComment("Whether arcane items and flying book entities display their Magic School as a name suffix (e.g., \"of Obliteration\").")
+            .register();
+
+    public static final Property<Boolean> ENABLE_ABERRANT_NAME_PREFIX = ARCANE_NAMING.define("enable_aberrant_name_prefix")
+            .clientSide()
+            .asBoolean(true)
+            .withComment("Whether unassigned (Aberrant) arcane items and flying book entities display the \"Aberrant\" name prefix.")
             .register();
     // endregion
 
