@@ -22,9 +22,6 @@
     "client": [
       "johnsmith.enchantingoverhauled.client.FabricClient"
     ],
-    "modmenu": [
-      "johnsmith.enchantingoverhauled.client.ModMenuIntegration"
-    ],
     "fabric-datagen": [
       "johnsmith.enchantingoverhauled.data.datagen.FabricDataGeneratorEntrypoint"
     ]

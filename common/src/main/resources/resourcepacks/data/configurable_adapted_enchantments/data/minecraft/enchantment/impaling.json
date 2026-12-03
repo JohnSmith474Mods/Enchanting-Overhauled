@@ -6,8 +6,9 @@
     "base": {
       "config": {
         "mod_id": "enchanting_overhauled",
+        "config_id": "enchantments",
         "category": "enchantment",
-        "group": "impaling",
+        "group": "impaling.cost.min",
         "property": "min_cost_base"
       },
       "fallback": 1
@@ -15,8 +16,9 @@
     "per_level_above_first": {
       "config": {
         "mod_id": "enchanting_overhauled",
+        "config_id": "enchantments",
         "category": "enchantment",
-        "group": "impaling",
+        "group": "impaling.cost.min",
         "property": "min_cost_per_level"
       },
       "fallback": 8
@@ -26,8 +28,9 @@
     "base": {
       "config": {
         "mod_id": "enchanting_overhauled",
+        "config_id": "enchantments",
         "category": "enchantment",
-        "group": "impaling",
+        "group": "impaling.cost.max",
         "property": "max_cost_base"
       },
       "fallback": 21
@@ -35,8 +38,9 @@
     "per_level_above_first": {
       "config": {
         "mod_id": "enchanting_overhauled",
+        "config_id": "enchantments",
         "category": "enchantment",
-        "group": "impaling",
+        "group": "impaling.cost.max",
         "property": "max_cost_per_level"
       },
       "fallback": 8
@@ -45,8 +49,9 @@
   "anvil_cost": {
     "config": {
       "mod_id": "enchanting_overhauled",
+      "config_id": "enchantments",
       "category": "enchantment",
-      "group": "impaling",
+      "group": "impaling.cost",
       "property": "anvil_cost"
     },
     "fallback": 4
@@ -54,8 +59,9 @@
   "slots": {
     "config": {
       "mod_id": "enchanting_overhauled",
+      "config_id": "enchantments",
       "category": "enchantment",
-      "group": "impaling",
+      "group": "impaling.applicability",
       "property": "slots"
     },
     "fallback": [
@@ -65,8 +71,9 @@
   "supported_items": {
     "config": {
       "mod_id": "enchanting_overhauled",
+      "config_id": "enchantments",
       "category": "enchantment",
-      "group": "impaling",
+      "group": "impaling.applicability",
       "property": "supported_items"
     },
     "fallback": "#enchanting_overhauled:enchantable/all_melee"
@@ -74,6 +81,7 @@
   "weight": {
     "config": {
       "mod_id": "enchanting_overhauled",
+      "config_id": "enchantments",
       "category": "enchantment",
       "group": "impaling",
       "property": "weight"
@@ -83,6 +91,7 @@
   "max_level": {
     "config": {
       "mod_id": "enchanting_overhauled",
+      "config_id": "enchantments",
       "category": "enchantment",
       "group": "impaling",
       "property": "max_level"
@@ -99,22 +108,25 @@
               "decrement_default": 1.5,
               "minimum_config": {
                 "mod_id": "enchanting_overhauled",
+                "config_id": "enchantments",
                 "category": "enchantment",
-                "group": "impaling",
+                "group": "impaling.damage",
                 "property": "value_value_minimum"
               },
               "minimum_default": 1.5,
               "base_config": {
                 "mod_id": "enchanting_overhauled",
+                "config_id": "enchantments",
                 "category": "enchantment",
-                "group": "impaling",
+                "group": "impaling.damage",
                 "property": "value_value_base"
               },
               "base_default": 4.5,
               "decrement_config": {
                 "mod_id": "enchanting_overhauled",
+                "config_id": "enchantments",
                 "category": "enchantment",
-                "group": "impaling",
+                "group": "impaling.damage",
                 "property": "value_value_decrement"
               },
               "type": "enchantment_core:configurable_diminishing_returns"

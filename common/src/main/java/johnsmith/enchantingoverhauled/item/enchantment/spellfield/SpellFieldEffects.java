@@ -47,4 +47,21 @@ public enum SpellFieldEffects implements StringRepresentable {
     public @NotNull String getSerializedName() {
         return this.key;
     }
+
+    /**
+     * Registers all {@link LevelBasedKeyProvider} JSON keys exposed by Enchanting Overhauled's
+     * custom {@link SpellFieldEffect} codecs (and custom chance-based effect components) with
+     * {@link DataTransformerRegistry} so {@code /enchantment_core import} and {@code export}
+     * transform them uniformly across Fabric, Forge, and NeoForge.
+     */
+    public static void registerDataTransformerProperties() {
+        DataTransformerRegistry.registerEffectProperty("chance");
+        for (SpellFieldEffects effect : values()) {
+            if (effect.keyProvider != null) {
+                for (String propertyKey : effect.keyProvider.getLevelBasedKeys()) {
+                    DataTransformerRegistry.registerEffectProperty(propertyKey);
+                }
+            }
+        }
+    }
 }

@@ -28,14 +28,10 @@ import net.neoforged.bus.api.IEventBus;
 import net.neoforged.fml.ModContainer;
 import net.neoforged.fml.common.Mod;
 import net.neoforged.fml.loading.FMLEnvironment;
-import net.neoforged.fml.loading.FMLPaths;
 
 @Mod(Constants.MOD_ID)
 public class NeoForge {
     public NeoForge(IEventBus eventBus, ModContainer container) {
-        // Config init
-        Config.MANAGER.init(FMLPaths.CONFIGDIR.get());
-
         // Common init
         Common.initialize();
 
@@ -68,7 +64,7 @@ public class NeoForge {
 
         // Client init
         if (FMLEnvironment.getDist() == Dist.CLIENT) {
-            NeoForgeClient.initialize(eventBus, container);
+            NeoForgeClient.initialize(eventBus);
         }
     }
 }

@@ -6,8 +6,9 @@
     "base": {
       "config": {
         "mod_id": "enchanting_overhauled",
+        "config_id": "enchantments",
         "category": "enchantment",
-        "group": "piercing",
+        "group": "piercing.cost.min",
         "property": "min_cost_base"
       },
       "fallback": 1
@@ -15,8 +16,9 @@
     "per_level_above_first": {
       "config": {
         "mod_id": "enchanting_overhauled",
+        "config_id": "enchantments",
         "category": "enchantment",
-        "group": "piercing",
+        "group": "piercing.cost.min",
         "property": "min_cost_per_level"
       },
       "fallback": 10
@@ -26,8 +28,9 @@
     "base": {
       "config": {
         "mod_id": "enchanting_overhauled",
+        "config_id": "enchantments",
         "category": "enchantment",
-        "group": "piercing",
+        "group": "piercing.cost.max",
         "property": "max_cost_base"
       },
       "fallback": 50
@@ -35,8 +38,9 @@
     "per_level_above_first": {
       "config": {
         "mod_id": "enchanting_overhauled",
+        "config_id": "enchantments",
         "category": "enchantment",
-        "group": "piercing",
+        "group": "piercing.cost.max",
         "property": "max_cost_per_level"
       },
       "fallback": 0
@@ -45,8 +49,9 @@
   "anvil_cost": {
     "config": {
       "mod_id": "enchanting_overhauled",
+      "config_id": "enchantments",
       "category": "enchantment",
-      "group": "piercing",
+      "group": "piercing.cost",
       "property": "anvil_cost"
     },
     "fallback": 1
@@ -54,8 +59,9 @@
   "slots": {
     "config": {
       "mod_id": "enchanting_overhauled",
+      "config_id": "enchantments",
       "category": "enchantment",
-      "group": "piercing",
+      "group": "piercing.applicability",
       "property": "slots"
     },
     "fallback": [
@@ -65,8 +71,9 @@
   "supported_items": {
     "config": {
       "mod_id": "enchanting_overhauled",
+      "config_id": "enchantments",
       "category": "enchantment",
-      "group": "piercing",
+      "group": "piercing.applicability",
       "property": "supported_items"
     },
     "fallback": "#enchanting_overhauled:enchantable/all_ranged"
@@ -74,6 +81,7 @@
   "weight": {
     "config": {
       "mod_id": "enchanting_overhauled",
+      "config_id": "enchantments",
       "category": "enchantment",
       "group": "piercing",
       "property": "weight"
@@ -83,6 +91,7 @@
   "max_level": {
     "config": {
       "mod_id": "enchanting_overhauled",
+      "config_id": "enchantments",
       "category": "enchantment",
       "group": "piercing",
       "property": "max_level"
@@ -98,15 +107,17 @@
             "value": {
               "per_level_config": {
                 "mod_id": "enchanting_overhauled",
+                "config_id": "enchantments",
                 "category": "enchantment",
-                "group": "piercing",
+                "group": "piercing.pierce_count",
                 "property": "value_value_per_level"
               },
               "per_level_default": 1.5,
               "base_config": {
                 "mod_id": "enchanting_overhauled",
+                "config_id": "enchantments",
                 "category": "enchantment",
-                "group": "piercing",
+                "group": "piercing.pierce_count",
                 "property": "value_value_base"
               },
               "base_default": 1.5,

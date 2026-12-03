@@ -6,8 +6,9 @@
     "base": {
       "config": {
         "mod_id": "enchanting_overhauled",
+        "config_id": "enchantments",
         "category": "enchantment",
-        "group": "bane_of_arthropods",
+        "group": "bane_of_arthropods.cost.min",
         "property": "min_cost_base"
       },
       "fallback": 5
@@ -15,8 +16,9 @@
     "per_level_above_first": {
       "config": {
         "mod_id": "enchanting_overhauled",
+        "config_id": "enchantments",
         "category": "enchantment",
-        "group": "bane_of_arthropods",
+        "group": "bane_of_arthropods.cost.min",
         "property": "min_cost_per_level"
       },
       "fallback": 8
@@ -26,8 +28,9 @@
     "base": {
       "config": {
         "mod_id": "enchanting_overhauled",
+        "config_id": "enchantments",
         "category": "enchantment",
-        "group": "bane_of_arthropods",
+        "group": "bane_of_arthropods.cost.max",
         "property": "max_cost_base"
       },
       "fallback": 25
@@ -35,8 +38,9 @@
     "per_level_above_first": {
       "config": {
         "mod_id": "enchanting_overhauled",
+        "config_id": "enchantments",
         "category": "enchantment",
-        "group": "bane_of_arthropods",
+        "group": "bane_of_arthropods.cost.max",
         "property": "max_cost_per_level"
       },
       "fallback": 8
@@ -45,8 +49,9 @@
   "anvil_cost": {
     "config": {
       "mod_id": "enchanting_overhauled",
+      "config_id": "enchantments",
       "category": "enchantment",
-      "group": "bane_of_arthropods",
+      "group": "bane_of_arthropods.cost",
       "property": "anvil_cost"
     },
     "fallback": 2
@@ -54,8 +59,9 @@
   "slots": {
     "config": {
       "mod_id": "enchanting_overhauled",
+      "config_id": "enchantments",
       "category": "enchantment",
-      "group": "bane_of_arthropods",
+      "group": "bane_of_arthropods.applicability",
       "property": "slots"
     },
     "fallback": [
@@ -65,8 +71,9 @@
   "supported_items": {
     "config": {
       "mod_id": "enchanting_overhauled",
+      "config_id": "enchantments",
       "category": "enchantment",
-      "group": "bane_of_arthropods",
+      "group": "bane_of_arthropods.applicability",
       "property": "supported_items"
     },
     "fallback": "#enchanting_overhauled:enchantable/all_melee"
@@ -74,6 +81,7 @@
   "weight": {
     "config": {
       "mod_id": "enchanting_overhauled",
+      "config_id": "enchantments",
       "category": "enchantment",
       "group": "bane_of_arthropods",
       "property": "weight"
@@ -83,6 +91,7 @@
   "max_level": {
     "config": {
       "mod_id": "enchanting_overhauled",
+      "config_id": "enchantments",
       "category": "enchantment",
       "group": "bane_of_arthropods",
       "property": "max_level"
@@ -99,22 +108,25 @@
               "decrement_default": 1.5,
               "minimum_config": {
                 "mod_id": "enchanting_overhauled",
+                "config_id": "enchantments",
                 "category": "enchantment",
-                "group": "bane_of_arthropods",
+                "group": "bane_of_arthropods.damage",
                 "property": "value_value_minimum"
               },
               "minimum_default": 1.5,
               "base_config": {
                 "mod_id": "enchanting_overhauled",
+                "config_id": "enchantments",
                 "category": "enchantment",
-                "group": "bane_of_arthropods",
+                "group": "bane_of_arthropods.damage",
                 "property": "value_value_base"
               },
               "base_default": 4.5,
               "decrement_config": {
                 "mod_id": "enchanting_overhauled",
+                "config_id": "enchantments",
                 "category": "enchantment",
-                "group": "bane_of_arthropods",
+                "group": "bane_of_arthropods.damage",
                 "property": "value_value_decrement"
               },
               "type": "enchantment_core:configurable_diminishing_returns"
@@ -143,22 +155,25 @@
               "decrement_default": 2.0,
               "minimum_config": {
                 "mod_id": "enchanting_overhauled",
+                "config_id": "enchantments",
                 "category": "enchantment",
-                "group": "bane_of_arthropods",
+                "group": "bane_of_arthropods.slowness",
                 "property": "max_duration_value_minimum"
               },
               "minimum_default": 2.0,
               "base_config": {
                 "mod_id": "enchanting_overhauled",
+                "config_id": "enchantments",
                 "category": "enchantment",
-                "group": "bane_of_arthropods",
+                "group": "bane_of_arthropods.slowness",
                 "property": "max_duration_value_base"
               },
               "base_default": 6.0,
               "decrement_config": {
                 "mod_id": "enchanting_overhauled",
+                "config_id": "enchantments",
                 "category": "enchantment",
-                "group": "bane_of_arthropods",
+                "group": "bane_of_arthropods.slowness",
                 "property": "max_duration_value_decrement"
               },
               "type": "enchantment_core:configurable_diminishing_returns"
@@ -175,15 +190,17 @@
             "value": {
               "per_level_config": {
                 "mod_id": "enchanting_overhauled",
+                "config_id": "enchantments",
                 "category": "enchantment",
-                "group": "bane_of_arthropods",
+                "group": "bane_of_arthropods.slowness",
                 "property": "max_amplifier_value_per_level"
               },
               "per_level_default": 1.0,
               "base_config": {
                 "mod_id": "enchanting_overhauled",
+                "config_id": "enchantments",
                 "category": "enchantment",
-                "group": "bane_of_arthropods",
+                "group": "bane_of_arthropods.slowness",
                 "property": "max_amplifier_value_base"
               },
               "base_default": 1.0,
@@ -198,22 +215,25 @@
               "decrement_default": 0.5,
               "minimum_config": {
                 "mod_id": "enchanting_overhauled",
+                "config_id": "enchantments",
                 "category": "enchantment",
-                "group": "bane_of_arthropods",
+                "group": "bane_of_arthropods.slowness",
                 "property": "min_duration_value_minimum"
               },
               "minimum_default": 0.5,
               "base_config": {
                 "mod_id": "enchanting_overhauled",
+                "config_id": "enchantments",
                 "category": "enchantment",
-                "group": "bane_of_arthropods",
+                "group": "bane_of_arthropods.slowness",
                 "property": "min_duration_value_base"
               },
               "base_default": 1.5,
               "decrement_config": {
                 "mod_id": "enchanting_overhauled",
+                "config_id": "enchantments",
                 "category": "enchantment",
-                "group": "bane_of_arthropods",
+                "group": "bane_of_arthropods.slowness",
                 "property": "min_duration_value_decrement"
               },
               "type": "enchantment_core:configurable_diminishing_returns"

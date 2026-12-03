@@ -30,7 +30,6 @@ import net.minecraftforge.eventbus.api.bus.BusGroup;
 import net.minecraftforge.fml.common.Mod;
 import net.minecraftforge.fml.javafmlmod.FMLJavaModLoadingContext;
 import net.minecraftforge.fml.loading.FMLEnvironment;
-import net.minecraftforge.fml.loading.FMLPaths;
 import net.minecraftforge.registries.DataPackRegistryEvent;
 import net.minecraftforge.registries.RegisterEvent;
 
@@ -38,9 +37,6 @@ import net.minecraftforge.registries.RegisterEvent;
 public class Forge {
     public Forge(FMLJavaModLoadingContext context) {
         BusGroup eventBus = context.getModBusGroup();
-
-        // Config init
-        Config.MANAGER.init(FMLPaths.CONFIGDIR.get());
 
         // Common init
         Common.initialize();
@@ -74,7 +70,7 @@ public class Forge {
 
         // Client init
         if (FMLEnvironment.dist == Dist.CLIENT) {
-            ForgeClient.initialize(eventBus, context);
+            ForgeClient.initialize(eventBus);
         }
     }
 }

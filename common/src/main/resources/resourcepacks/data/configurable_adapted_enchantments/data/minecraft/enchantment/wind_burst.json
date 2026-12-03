@@ -6,8 +6,9 @@
     "base": {
       "config": {
         "mod_id": "enchanting_overhauled",
+        "config_id": "enchantments",
         "category": "enchantment",
-        "group": "wind_burst",
+        "group": "wind_burst.cost.min",
         "property": "min_cost_base"
       },
       "fallback": 15
@@ -15,8 +16,9 @@
     "per_level_above_first": {
       "config": {
         "mod_id": "enchanting_overhauled",
+        "config_id": "enchantments",
         "category": "enchantment",
-        "group": "wind_burst",
+        "group": "wind_burst.cost.min",
         "property": "min_cost_per_level"
       },
       "fallback": 9
@@ -26,8 +28,9 @@
     "base": {
       "config": {
         "mod_id": "enchanting_overhauled",
+        "config_id": "enchantments",
         "category": "enchantment",
-        "group": "wind_burst",
+        "group": "wind_burst.cost.max",
         "property": "max_cost_base"
       },
       "fallback": 65
@@ -35,8 +38,9 @@
     "per_level_above_first": {
       "config": {
         "mod_id": "enchanting_overhauled",
+        "config_id": "enchantments",
         "category": "enchantment",
-        "group": "wind_burst",
+        "group": "wind_burst.cost.max",
         "property": "max_cost_per_level"
       },
       "fallback": 9
@@ -45,8 +49,9 @@
   "anvil_cost": {
     "config": {
       "mod_id": "enchanting_overhauled",
+      "config_id": "enchantments",
       "category": "enchantment",
-      "group": "wind_burst",
+      "group": "wind_burst.cost",
       "property": "anvil_cost"
     },
     "fallback": 4
@@ -54,8 +59,9 @@
   "slots": {
     "config": {
       "mod_id": "enchanting_overhauled",
+      "config_id": "enchantments",
       "category": "enchantment",
-      "group": "wind_burst",
+      "group": "wind_burst.applicability",
       "property": "slots"
     },
     "fallback": [
@@ -65,8 +71,9 @@
   "supported_items": {
     "config": {
       "mod_id": "enchanting_overhauled",
+      "config_id": "enchantments",
       "category": "enchantment",
-      "group": "wind_burst",
+      "group": "wind_burst.applicability",
       "property": "supported_items"
     },
     "fallback": "#minecraft:enchantable/mace"
@@ -74,6 +81,7 @@
   "weight": {
     "config": {
       "mod_id": "enchanting_overhauled",
+      "config_id": "enchantments",
       "category": "enchantment",
       "group": "wind_burst",
       "property": "weight"
@@ -83,6 +91,7 @@
   "max_level": {
     "config": {
       "mod_id": "enchanting_overhauled",
+      "config_id": "enchantments",
       "category": "enchantment",
       "group": "wind_burst",
       "property": "max_level"
@@ -105,8 +114,9 @@
           "radius": {
             "config": {
               "mod_id": "enchanting_overhauled",
+              "config_id": "enchantments",
               "category": "enchantment",
-              "group": "wind_burst",
+              "group": "wind_burst.burst",
               "property": "radius"
             },
             "default_value": 3.5,
@@ -119,22 +129,25 @@
               "decrement_default": 0.65,
               "minimum_config": {
                 "mod_id": "enchanting_overhauled",
+                "config_id": "enchantments",
                 "category": "enchantment",
-                "group": "wind_burst",
+                "group": "wind_burst.burst",
                 "property": "knockback_multiplier_value_minimum"
               },
               "minimum_default": 0.45,
               "base_config": {
                 "mod_id": "enchanting_overhauled",
+                "config_id": "enchantments",
                 "category": "enchantment",
-                "group": "wind_burst",
+                "group": "wind_burst.burst",
                 "property": "knockback_multiplier_value_base"
               },
               "base_default": 1.2,
               "decrement_config": {
                 "mod_id": "enchanting_overhauled",
+                "config_id": "enchantments",
                 "category": "enchantment",
-                "group": "wind_burst",
+                "group": "wind_burst.burst",
                 "property": "knockback_multiplier_value_decrement"
               },
               "type": "enchantment_core:configurable_diminishing_returns"
