@@ -1,17 +1,23 @@
-### Fixed
+### Added
 
-* **NeoForge 1.21.1 Anvil Compatibility**:
+* **Aberrant Enchantment Warning Toggle**:
 
-    * Fixed a startup Mixin crash (`AnvilMenuMixin`) on NeoForge 1.21.1 (`21.1.x`) caused by NeoForge's `AnvilMenu#createResult` patch replacing `Enchantment#canEnchant` with `ItemStack#supportsEnchantment` and removing the `Items.ENCHANTED_BOOK` check.
+    * Added a new `global.school_validation.enable_aberrant_enchantment_warning` configuration property (default `true`) allowing server administrators and singleplayer users to silence console and operator chat warnings for unassigned (Aberrant) enchantments during startup, datapack reload, and operator login.
 
-    * Removed the redundant `ItemStack#is` injection and split enchantment applicability checks into loader-specific mixins (`FabricAnvilMenuMixin`, `ForgeAnvilMenuMixin`, and `NeoForgeAnvilMenuMixin`) so a single build runs seamlessly on both Minecraft 1.21 and 1.21.1 across all loaders.
+    * Multi-school conflict warnings remain active independently, and empty alert headers are suppressed when only Aberrant warnings are silenced.
 
-* **Forge MixinExtras Bundling**:
+* **Client-Side Arcane Naming Configuration**:
 
-    * Fixed a startup `ClassNotFoundException` (`com.llamalad7.mixinextras.injector.wrapoperation.Operation`) on Forge where MixinExtras is not bundled natively.
+    * Added three client-side toggles under `client.arcane_naming` (all default `true`) to customize how `Enchanted Book`, `Enchanted Page`, `Enchanted Tome`, and flying book entities are named:
 
-    * Enabled Forge Jar-in-Jar (`jarJar`) to bundle `mixinextras-forge` `0.5.0` (`[0.5.0,)`) inside the published Forge artifact and updated `mixinextras-common` to `0.5.0` to match the declared `minVersion`.
+        * `enable_theme_name_prefix`: Toggles Enchantment Theme name prefixes (e.g., `"Arcane"`, `"Alpine"`).
 
-* **Fabric Minecraft Version Compatibility**:
+        * `enable_school_name_suffix`: Toggles Magic School name suffixes (e.g., `"of Obliteration"`).
 
-    * Fixed the `minecraft` dependency in `fabric.mod.json` being restricted to only the base Minecraft version instead of the full supported version range for the release.
+        * `enable_aberrant_name_prefix`: Toggles the `"Aberrant"` prefix for unassigned (Aberrant) items and entities.
+
+    * Added the `item.enchanting_overhauled.named.themed_only` localization pattern (`"<Theme> <Base Name>"`) for when school suffixes or Aberrant prefixes are disabled while theme prefixes remain enabled.
+
+### Changed
+
+* Updated minimum required dependency versions to Config Overhauled `1.0.2` and Enchantment Core `1.1.1`.

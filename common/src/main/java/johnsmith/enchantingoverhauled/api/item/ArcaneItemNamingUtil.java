@@ -1,6 +1,10 @@
 package johnsmith.enchantingoverhauled.api.item;
 
 import it.unimi.dsi.fastutil.objects.Object2IntMap;
+
+import johnsmith.configoverhauled.api.Property;
+
+import johnsmith.enchantingoverhauled.Config;
 import johnsmith.enchantingoverhauled.Constants;
 import johnsmith.enchantingoverhauled.api.enchantment.school.MagicSchool;
 import johnsmith.enchantingoverhauled.api.enchantment.school.MagicSchools;
@@ -63,6 +67,12 @@ public final class ArcaneItemNamingUtil {
     private static volatile Supplier<RegistryAccess> clientRegistryAccessSupplier = () -> null;
 
     /**
+     * Tracks whether client initialization has occurred, guarding {@code .clientSide()} config reads
+     * against calls originating on a dedicated server.
+     */
+    private static volatile boolean clientInitialized = false;
+
+    /**
      * Fallback RGB color map for built-in enchantment themes when dynamic registry lookup is unavailable.
      */
     private static final Map<String, Integer> FALLBACK_THEME_COLORS = Map.ofEntries(
@@ -101,6 +111,19 @@ public final class ArcaneItemNamingUtil {
     public static void setClientRegistryAccessSupplier(Supplier<RegistryAccess> supplier) {
         if (supplier != null) {
             clientRegistryAccessSupplier = supplier;
+            clientInitialized = true;
+        }
+    }
+
+    private static boolean isClientPropertyEnabled(Property<Boolean> property) {
+        if (!clientInitialized) {
+            return true;
+        }
+        try {
+            Boolean value = property.get();
+            return value == null || value;
+        } catch (Exception ignored) {
+            return true;
         }
     }
 
@@ -279,23 +302,32 @@ public final class ArcaneItemNamingUtil {
 
     /**
      * Formats the display name of an arcane item (such as an Enchanted Book, Enchanted Page, or Enchanted Tome)
-     * or entity using its resolved {@link EnchantmentTheme} prefix and {@link MagicSchool} suffix.
+     * or entity using its resolved {@link EnchantmentTheme} prefix and {@link MagicSchool} suffix/prefix,
+     * subject to the client-side {@code arcane_naming} configuration toggles.
      * <p>
-     * Depending on whether the resolved theme is special (non-common) and whether the resolved school
-     * is standard or aberrant, formats the name using one of four translation templates:
+     * Depending on the resolved theme, resolved school, and active client config settings, formats the name
+     * using one of five translation templates (or returns {@code baseItemName} unmodified):
      * <ul>
      *   <li>{@code item.enchanting_overhauled.named.themed_school} ({@code "<Theme> <Base Name> of <School>"})</li>
      *   <li>{@code item.enchanting_overhauled.named.school_only} ({@code "<Base Name> of <School>"})</li>
+     *   <li>{@code item.enchanting_overhauled.named.themed_only} ({@code "<Theme> <Base Name>"})</li>
      *   <li>{@code item.enchanting_overhauled.named.aberrant_themed} ({@code "Aberrant <Theme> <Base Name>"})</li>
      *   <li>{@code item.enchanting_overhauled.named.aberrant_only} ({@code "Aberrant <Base Name>"})</li>
      * </ul>
      *
      * @param stack        The {@link ItemStack} whose enchantments and attribution determine the name.
      * @param baseItemName The unformatted base {@link Component} name of the item or entity.
-     * @return The formatted {@link Component} with colored theme and school segments, or {@code baseItemName} if unattributed.
+     * @return The formatted {@link Component} with colored theme and school segments, or {@code baseItemName} if unattributed or disabled.
      */
     public static Component formatItemName(ItemStack stack, Component baseItemName) {
         if (stack == null || stack.isEmpty()) {
+            return baseItemName;
+        }
+
+        boolean allowThemePrefix = isClientPropertyEnabled(Config.ENABLE_THEME_NAME_PREFIX);
+        boolean allowSchoolSuffix = isClientPropertyEnabled(Config.ENABLE_SCHOOL_NAME_SUFFIX);
+        boolean allowAberrantPrefix = isClientPropertyEnabled(Config.ENABLE_ABERRANT_NAME_PREFIX);
+        if (!allowThemePrefix && !allowSchoolSuffix && !allowAberrantPrefix) {
             return baseItemName;
         }
 
@@ -317,15 +349,17 @@ public final class ArcaneItemNamingUtil {
         ResourceKey<EnchantmentTheme> themeKey = themeKeyOpt.orElse(EnchantmentThemes.COMMON);
         ResourceKey<MagicSchool> schoolKey = schoolKeyOpt.orElse(MagicSchools.ABERRATION);
 
-        boolean hasSpecialTheme = !EnchantmentThemes.isCommon(themeKey);
+        boolean showTheme = allowThemePrefix && !EnchantmentThemes.isCommon(themeKey);
         boolean isAberrant = MagicSchools.isAberration(schoolKey);
+        boolean showAberrant = isAberrant && allowAberrantPrefix;
+        boolean showSchool = !isAberrant && allowSchoolSuffix;
 
-        if (isAberrant) {
+        if (showAberrant) {
             int aberrantColor = MagicSchools.getSchool(registryAccess, MagicSchools.ABERRATION).getColor() & 0xFFFFFF;
             MutableComponent aberrantPrefix = Component.translatable("magic_school.enchanting_overhauled.aberrant_prefix")
                     .withStyle(Style.EMPTY.withColor(aberrantColor));
 
-            if (hasSpecialTheme) {
+            if (showTheme) {
                 MutableComponent themeComp = getFormattedThemeComponent(themeKey, registryAccess);
                 return Component.translatable(
                         "item.enchanting_overhauled.named.aberrant_themed",
@@ -340,9 +374,9 @@ public final class ArcaneItemNamingUtil {
                         baseItemName.copy()
                 );
             }
-        } else {
+        } else if (showSchool) {
             MutableComponent schoolComp = getFormattedSchoolComponent(schoolKey, registryAccess);
-            if (hasSpecialTheme) {
+            if (showTheme) {
                 MutableComponent themeComp = getFormattedThemeComponent(themeKey, registryAccess);
                 return Component.translatable(
                         "item.enchanting_overhauled.named.themed_school",
@@ -357,6 +391,15 @@ public final class ArcaneItemNamingUtil {
                         schoolComp
                 );
             }
+        } else if (showTheme) {
+            MutableComponent themeComp = getFormattedThemeComponent(themeKey, registryAccess);
+            return Component.translatable(
+                    "item.enchanting_overhauled.named.themed_only",
+                    themeComp,
+                    baseItemName.copy()
+            );
+        } else {
+            return baseItemName;
         }
     }
 
