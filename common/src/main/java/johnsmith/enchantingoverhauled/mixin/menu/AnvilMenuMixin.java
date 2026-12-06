@@ -11,6 +11,7 @@ import johnsmith.enchantingoverhauled.api.lib.EnchantmentLib;
 import johnsmith.enchantingoverhauled.api.tag.Tags;
 
 import net.minecraft.core.Holder;
+import net.minecraft.core.component.DataComponentType;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.world.Container;
 import net.minecraft.world.entity.player.Player;
@@ -38,10 +39,10 @@ import java.util.function.Predicate;
  * Loader-agnostic part of the anvil overhaul.
  * <p>
  * This mixin only contains injections whose targets are identical on every loader ({@code mayPickup},
- * {@code getCost}, {@code onTake}) plus the hook implementations from {@link AnvilMenuAccessor}.
- * Injections into the vanilla {@code createResult} body are declared per loader because NeoForge moves that body
- * into {@code createResultInternal}: see {@link AnvilMenuCreateResultMixin} (Fabric/Forge) and
- * {@code NeoForgeAnvilMenuMixin}.
+ * {@code getCost}, {@code calculateIncreasedRepairCost}, {@code onTake}) plus the hook implementations from
+ * {@link AnvilMenuAccessor}. Injections into the vanilla {@code createResult} body are declared per loader
+ * because NeoForge moves that body into {@code createResultInternal}: see {@link AnvilMenuCreateResultMixin}
+ * (Fabric/Forge) and {@code NeoForgeAnvilMenuMixin}.
  */
 @Mixin(AnvilMenu.class)
 public class AnvilMenuMixin extends ItemCombinerMenuMixin implements AnvilMenuAccessor {
@@ -76,6 +77,14 @@ public class AnvilMenuMixin extends ItemCombinerMenuMixin implements AnvilMenuAc
         }
     }
 
+    // Prevent repair cost accumulation when anvil XP cost is disabled.
+    @Inject(method = "calculateIncreasedRepairCost", at = @At("HEAD"), cancellable = true)
+    private static void enchanting_overhauled$noIncreasedRepairCost(int baseCost, CallbackInfoReturnable<Integer> cir) {
+        if (!Config.ENABLE_ANVIL_XP_COST.get()) {
+            cir.setReturnValue(0);
+        }
+    }
+
     // Remove experience level deduction on output take.
     @WrapOperation(method = "onTake", at = @At(value = "INVOKE", target = "Lnet/minecraft/world/entity/player/Player;giveExperienceLevels(I)V"))
     protected void enchanting_overhauled$noRepairCostInject(Player instance, int levels, Operation<Void> original) {
@@ -102,6 +111,34 @@ public class AnvilMenuMixin extends ItemCombinerMenuMixin implements AnvilMenuAc
                 || slot == 0) {
             operation.call(container, slot, itemStack);
         }
+    }
+
+    @Override
+    public int enchanting_overhauled$getTooExpensiveXpCost() {
+        return Config.ENABLE_ANVIL_XP_COST.get() ? Config.ANVIL_MAX_XP_COST.get() : Integer.MAX_VALUE;
+    }
+
+    @Override
+    public int enchanting_overhauled$getMaxXpCost() {
+        return Config.ENABLE_ANVIL_XP_COST.get() ? Config.ANVIL_MAX_XP_COST.get() - 1 : 0;
+    }
+
+    @Override
+    public void enchanting_overhauled$setAnvilCost(DataSlot costSlot, int value, Operation<Void> original) {
+        original.call(costSlot, Config.ENABLE_ANVIL_XP_COST.get() ? value : 0);
+    }
+
+    @Override
+    public Object enchanting_overhauled$setResultComponent(
+            ItemStack stack,
+            DataComponentType<?> type,
+            Object value,
+            Operation<Object> original
+    ) {
+        if (type == DataComponents.REPAIR_COST && !Config.ENABLE_ANVIL_XP_COST.get()) {
+            return original.call(stack, type, 0);
+        }
+        return original.call(stack, type, value);
     }
 
     // Allow items with STORED_ENCHANTMENTS or a valid EnchantRecipe to enter the anvil evaluation pipeline.
@@ -137,7 +174,7 @@ public class AnvilMenuMixin extends ItemCombinerMenuMixin implements AnvilMenuAc
         if (itemstack1.has(DataComponents.CUSTOM_NAME)) {
             transmuted.set(DataComponents.CUSTOM_NAME, itemstack1.get(DataComponents.CUSTOM_NAME));
         }
-        if (itemstack1.has(DataComponents.REPAIR_COST)) {
+        if (Config.ENABLE_ANVIL_XP_COST.get() && itemstack1.has(DataComponents.REPAIR_COST)) {
             transmuted.set(DataComponents.REPAIR_COST, itemstack1.get(DataComponents.REPAIR_COST));
         }
 

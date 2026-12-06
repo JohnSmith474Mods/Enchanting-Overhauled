@@ -9,7 +9,9 @@ import johnsmith.enchantingoverhauled.Config;
 import johnsmith.enchantingoverhauled.api.accessor.AnvilMenuAccessor;
 
 import net.minecraft.core.Holder;
+import net.minecraft.core.component.DataComponentType;
 import net.minecraft.world.inventory.AnvilMenu;
+import net.minecraft.world.inventory.DataSlot;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.enchantment.Enchantment;
 import net.minecraft.world.item.enchantment.ItemEnchantments;
@@ -78,13 +80,40 @@ public abstract class NeoForgeAnvilMenuMixin implements AnvilMenuAccessor {
     // Modify the "Too Expensive!" xp cost when repairing items (Default is 40).
     @ModifyConstant(method = "createResultInternal", constant = @Constant(intValue = 40))
     private int enchanting_overhauled$modifyTooExpensiveXpCost(int value) {
-        return Config.ANVIL_MAX_XP_COST.get();
+        return this.enchanting_overhauled$getTooExpensiveXpCost();
     }
 
     // Modify the max xp cost when repairing items (Default is 39).
     @ModifyConstant(method = "createResultInternal", constant = @Constant(intValue = 39))
     private int enchanting_overhauled$modifyMaxXpCost(int value) {
-        return Config.ANVIL_MAX_XP_COST.get() - 1;
+        return this.enchanting_overhauled$getMaxXpCost();
+    }
+
+    @WrapOperation(
+            method = "createResultInternal",
+            at = @At(
+                    value = "INVOKE",
+                    target = "Lnet/minecraft/world/inventory/DataSlot;set(I)V"
+            )
+    )
+    private void enchanting_overhauled$onSetCost(DataSlot costSlot, int value, Operation<Void> original) {
+        this.enchanting_overhauled$setAnvilCost(costSlot, value, original);
+    }
+
+    @WrapOperation(
+            method = "createResultInternal",
+            at = @At(
+                    value = "INVOKE",
+                    target = "Lnet/minecraft/world/item/ItemStack;set(Lnet/minecraft/core/component/DataComponentType;Ljava/lang/Object;)Ljava/lang/Object;"
+            )
+    )
+    private Object enchanting_overhauled$onSetResultComponent(
+            ItemStack stack,
+            DataComponentType<?> type,
+            Object value,
+            Operation<Object> original
+    ) {
+        return this.enchanting_overhauled$setResultComponent(stack, type, value, original);
     }
 
     @ModifyExpressionValue(
