@@ -9,7 +9,9 @@ import johnsmith.enchantingoverhauled.Config;
 import johnsmith.enchantingoverhauled.api.accessor.AnvilMenuAccessor;
 
 import net.minecraft.core.Holder;
+import net.minecraft.core.component.DataComponentType;
 import net.minecraft.world.inventory.AnvilMenu;
+import net.minecraft.world.inventory.DataSlot;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.enchantment.Enchantment;
 import net.minecraft.world.item.enchantment.ItemEnchantments;
@@ -21,6 +23,7 @@ import org.spongepowered.asm.mixin.injection.Constant;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.ModifyConstant;
 import org.spongepowered.asm.mixin.injection.ModifyVariable;
+import org.spongepowered.asm.mixin.injection.Slice;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
 import java.util.Iterator;
@@ -78,13 +81,40 @@ public abstract class NeoForgeAnvilMenuMixin implements AnvilMenuAccessor {
     // Modify the "Too Expensive!" xp cost when repairing items (Default is 40).
     @ModifyConstant(method = "createResultInternal", constant = @Constant(intValue = 40))
     private int enchanting_overhauled$modifyTooExpensiveXpCost(int value) {
-        return Config.ANVIL_MAX_XP_COST.get();
+        return this.enchanting_overhauled$getTooExpensiveXpCost();
     }
 
     // Modify the max xp cost when repairing items (Default is 39).
     @ModifyConstant(method = "createResultInternal", constant = @Constant(intValue = 39))
     private int enchanting_overhauled$modifyMaxXpCost(int value) {
-        return Config.ANVIL_MAX_XP_COST.get() - 1;
+        return this.enchanting_overhauled$getMaxXpCost();
+    }
+
+    @WrapOperation(
+            method = "createResultInternal",
+            at = @At(
+                    value = "INVOKE",
+                    target = "Lnet/minecraft/world/inventory/DataSlot;set(I)V"
+            )
+    )
+    private void enchanting_overhauled$onSetCost(DataSlot costSlot, int value, Operation<Void> original) {
+        this.enchanting_overhauled$setAnvilCost(costSlot, value, original);
+    }
+
+    @WrapOperation(
+            method = "createResultInternal",
+            at = @At(
+                    value = "INVOKE",
+                    target = "Lnet/minecraft/world/item/ItemStack;set(Lnet/minecraft/core/component/DataComponentType;Ljava/lang/Object;)Ljava/lang/Object;"
+            )
+    )
+    private Object enchanting_overhauled$onSetResultComponent(
+            ItemStack stack,
+            DataComponentType<?> type,
+            Object value,
+            Operation<Object> original
+    ) {
+        return this.enchanting_overhauled$setResultComponent(stack, type, value, original);
     }
 
     @ModifyExpressionValue(
@@ -115,17 +145,35 @@ public abstract class NeoForgeAnvilMenuMixin implements AnvilMenuAccessor {
         return this.enchanting_overhauled$disallowEnchantedBooks(source);
     }
 
-    // NeoForge's patched body reads Abilities#instabuild directly in the per-enchantment loop (vanilla Fabric/Forge
-    // use hasInfiniteMaterials() there). The only hasInfiniteMaterials() call left in createResultInternal is the
-    // "Too Expensive!" check, which must stay untouched.
+    // NeoForge <= 26.3.0.103 reads Abilities#instabuild in the per-enchantment loop, while
+    // NeoForge >= 26.3.0.104 (PR #3612) switched back to vanilla's Player#hasInfiniteMaterials().
+    // Scoping the slice to the per-enchantment loop keeps the later "Too Expensive!"
+    // hasInfiniteMaterials() check untouched on every NeoForge 26.3 build.
     @ModifyExpressionValue(
             method = "createResultInternal",
-            at = @At(
-                    value = "FIELD",
-                    target = "Lnet/minecraft/world/entity/player/Abilities;instabuild:Z",
-                    opcode = Opcodes.GETFIELD,
-                    ordinal = 0
-            )
+            slice = @Slice(
+                    from = @At(
+                            value = "INVOKE",
+                            target = "Lnet/minecraft/world/item/enchantment/ItemEnchantments$Mutable;getLevel(Lnet/minecraft/core/Holder;)I"
+                    ),
+                    to = @At(
+                            value = "INVOKE",
+                            target = "Lnet/minecraft/world/item/enchantment/Enchantment;areCompatible(Lnet/minecraft/core/Holder;Lnet/minecraft/core/Holder;)Z"
+                    )
+            ),
+            at = {
+                    @At(
+                            value = "INVOKE",
+                            target = "Lnet/minecraft/world/entity/player/Player;hasInfiniteMaterials()Z"
+                    ),
+                    @At(
+                            value = "FIELD",
+                            target = "Lnet/minecraft/world/entity/player/Abilities;instabuild:Z",
+                            opcode = Opcodes.GETFIELD
+                    )
+            },
+            require = 1,
+            allow = 1
     )
     private boolean enchanting_overhauled$onInstabuild(
             boolean instabuild,
