@@ -48,8 +48,9 @@ Here is a quick overview of our current branches, their support status, and the 
 | [1.21.6](https://github.com/JohnSmith474Mods/Enchanting-Overhauled/tree/1.21.6)                     | 1.21.6 - 1.21.8    | Life Support   | 3.0.2              |
 | [1.21.9](https://github.com/JohnSmith474Mods/Enchanting-Overhauled/tree/1.21.9)                     | 1.21.9 - 1.21.10   | Life Support   | 3.0.2              |
 | [1.21.11](https://github.com/JohnSmith474Mods/Enchanting-Overhauled/tree/1.21.11)                   | 1.21.11            | Life Support   | 3.0.2              |
-| [26.1](https://github.com/JohnSmith474Mods/Enchanting-Overhauled/tree/26.1)                         | 26.1 - 26.1.2      | Active         | 3.0.1              |
-| [26.2](https://github.com/JohnSmith474Mods/Enchanting-Overhauled/tree/26.2)                         | 26.2               | Active         | 3.0.1              |
+| [26.1](https://github.com/JohnSmith474Mods/Enchanting-Overhauled/tree/26.1)                         | 26.1 - 26.1.2      | Active         | 3.1.1              |
+| [26.2](https://github.com/JohnSmith474Mods/Enchanting-Overhauled/tree/26.2)                         | 26.2               | Active         | 3.1.1              |
+| [26.3](https://github.com/JohnSmith474Mods/Enchanting-Overhauled/tree/26.3)                         | 26.3               | Active         | 3.1.1              |
 
 ## Third-Party Licenses & Credits
 
