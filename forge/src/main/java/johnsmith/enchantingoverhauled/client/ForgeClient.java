@@ -5,9 +5,8 @@ import johnsmith.enchantingoverhauled.client.particle.ForgeSimpleParticleTypes;
 import johnsmith.enchantingoverhauled.client.render.entity.ForgeEntityRenderers;
 import johnsmith.enchantingoverhauled.client.render.entity.model.ForgeModelLayers;
 import net.minecraftforge.client.event.EntityRenderersEvent;
-import net.minecraftforge.client.event.RegisterParticleProvidersEvent;
 import net.minecraftforge.eventbus.api.bus.BusGroup;
-import net.minecraftforge.fml.event.lifecycle.FMLClientSetupEvent;
+import net.minecraftforge.registries.RegisterEvent;
 
 public class ForgeClient {
 
@@ -16,9 +15,9 @@ public class ForgeClient {
         Common.initialize();
 
         // Platform init
-        FMLClientSetupEvent.getBus(eventBus).addListener(ForgeMenuScreens::initialize);
-        RegisterParticleProvidersEvent.BUS.addListener(ForgeSimpleParticleTypes::initialize);
+        RegisterEvent.getBus(eventBus).addListener(ForgeMenuScreens::initialize);
+        RegisterEvent.getBus(eventBus).addListener(ForgeSimpleParticleTypes::initialize);
+        RegisterEvent.getBus(eventBus).addListener(ForgeEntityRenderers::initialize);
         EntityRenderersEvent.RegisterLayerDefinitions.BUS.addListener(ForgeModelLayers::initialize);
-        EntityRenderersEvent.RegisterRenderers.BUS.addListener(ForgeEntityRenderers::initialize);
     }
 }

@@ -15,6 +15,7 @@ import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.Mob;
 import net.minecraft.world.entity.projectile.Projectile;
 import net.minecraft.world.level.storage.loot.LootContext;
+import net.minecraft.world.level.storage.loot.ValidationContext;
 import net.minecraft.world.level.storage.loot.parameters.LootContextParams;
 import net.minecraft.world.level.storage.loot.predicates.LootItemCondition;
 import net.minecraft.world.phys.AABB;
@@ -67,6 +68,15 @@ public record CasterHostileCondition() implements LootItemCondition {
     @Override
     public @NotNull MapCodec<CasterHostileCondition> codec() {
         return CODEC;
+    }
+
+    @Override
+    public Boolean constantValue(ConstantConditionEvaluationContext context) {
+        return null;
+    }
+
+    @Override
+    public void validate(ValidationContext context) {
     }
 
     /**

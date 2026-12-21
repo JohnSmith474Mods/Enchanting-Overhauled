@@ -78,7 +78,7 @@ public final class StrongholdLibraryBookSpawnHandler {
         }
 
         StructureStart start = structureManager.getStructureAt(pos, strongholdHolder.get().value());
-        if (!start.isValid()) {
+        if (start == null || start.getPieces().isEmpty()) {
             return false;
         }
 

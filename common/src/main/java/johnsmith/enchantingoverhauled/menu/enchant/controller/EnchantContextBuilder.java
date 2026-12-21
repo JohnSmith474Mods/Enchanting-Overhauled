@@ -357,7 +357,7 @@ public class EnchantContextBuilder {
         }
 
         RandomSource slotRandom = this.createDeterministicSlotRandom(pendingInst.enchantment(), effectiveLevel, slotIndex);
-        return Mth.clamp(
+        return Math.clamp(
                 minCost + slotRandom.nextInt(maxCost),
                 minCost,
                 maxCost

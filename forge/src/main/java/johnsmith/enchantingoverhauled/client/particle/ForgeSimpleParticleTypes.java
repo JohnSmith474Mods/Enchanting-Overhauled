@@ -1,12 +1,24 @@
 package johnsmith.enchantingoverhauled.client.particle;
 
+import johnsmith.enchantingoverhauled.mixin.client.particle.ParticleResourcesInvoker;
 import johnsmith.enchantingoverhauled.particle.SimpleParticleTypes;
-import net.minecraftforge.client.event.RegisterParticleProvidersEvent;
+import net.minecraft.client.core.registries.BuiltInClientRegistries;
+import net.minecraft.client.core.registries.ClientRegistries;
+import net.minecraft.client.particle.ParticleProvider;
+import net.minecraft.core.WritableRegistry;
+import net.minecraftforge.registries.RegisterEvent;
 
 public final class ForgeSimpleParticleTypes {
 
-    public static void initialize(RegisterParticleProvidersEvent event) {
-        event.registerSpriteSet(SimpleParticleTypes.SGA_RUNE.type(), SgaRuneParticle.Provider::new);
+    @SuppressWarnings("unchecked")
+    public static void initialize(RegisterEvent event) {
+        if (event.getRegistryKey().equals(ClientRegistries.PARTICLE_PROVIDER)) {
+            ParticleResourcesInvoker.invokeRegister(
+                    (WritableRegistry<ParticleProvider<?>>) BuiltInClientRegistries.PARTICLE_PROVIDER,
+                    SimpleParticleTypes.SGA_RUNE.type(),
+                    SgaRuneParticle.Provider::new
+            );
+        }
     }
 
     private ForgeSimpleParticleTypes() {}

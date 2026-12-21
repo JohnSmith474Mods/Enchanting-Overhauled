@@ -102,7 +102,7 @@ public class Conjuration {
                             new TopologyEvaluator(Optional.of(LevelBasedValue.constant(0.1F)))
                     )
             ),
-            List.of(new PlaySoundVolumeEffect(DefaultSpellFields.soundHolder(SoundEvents.GLASS_BREAK), SoundSource.HOSTILE, LevelBasedValue.constant(0.85F), LevelBasedValue.constant(1.2F))),
+            List.of(new PlaySoundVolumeEffect(SoundEvents.GLASS.breakSound().orElseThrow(), SoundSource.HOSTILE, LevelBasedValue.constant(0.85F), LevelBasedValue.constant(1.2F))),
             List.of(new AmbientFieldVisualEffect(ParticleTypes.SNOWFLAKE, LevelBasedValue.constant(22.0F), LevelBasedValue.constant(0.05F), new ProbabilityDistribution(15)))
     );
 

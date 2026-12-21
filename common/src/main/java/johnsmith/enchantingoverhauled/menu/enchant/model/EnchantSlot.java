@@ -99,19 +99,19 @@ public enum EnchantSlot {
      */
     public static Slot create(EnchantSlot slotType, Container container) {
         return switch (slotType) {
-            case TARGET -> new Slot(container, slotType.index(), slotType.x(), slotType.y()) {
+            case TARGET -> new Slot(container, slotType.index(), slotType.x(), slotType.y(), Slot.Section.INPUT) {
                 @Override
                 public int getMaxStackSize() {
                     return 1;
                 }
             };
-            case FUEL -> new Slot(container, slotType.index(), slotType.x(), slotType.y()) {
+            case FUEL -> new Slot(container, slotType.index(), slotType.x(), slotType.y(), Slot.Section.FUEL) {
                 @Override
                 public boolean mayPlace(@NotNull ItemStack stack) {
                     return stack.is(Tags.ENCHANTING_FUEL);
                 }
             };
-            case SOURCE -> new Slot(container, slotType.index(), slotType.x(), slotType.y()) {
+            case SOURCE -> new Slot(container, slotType.index(), slotType.x(), slotType.y(), Slot.Section.SECOND_INPUT) {
                 @Override
                 public int getMaxStackSize() {
                     return 1;

@@ -55,8 +55,8 @@ public class FlyingBookEntityModel<S extends FlyingBookEntityModel.RenderState> 
 
         state.openness = Mth.lerp(partialTick, entity.animOpennessO, entity.animOpenness);
         float flip = Mth.lerp(partialTick, entity.oPageFlip, entity.pageFlip);
-        state.rightPageFlip = Mth.clamp(Mth.frac(flip + 0.25F) * 1.6F - 0.3F, 0.0F, 1.0F);
-        state.leftPageFlip = Mth.clamp(Mth.frac(flip + 0.75F) * 1.6F - 0.3F, 0.0F, 1.0F);
+        state.rightPageFlip = Math.clamp(Mth.frac(flip + 0.25F) * 1.6F - 0.3F, 0.0F, 1.0F);
+        state.leftPageFlip = Math.clamp(Mth.frac(flip + 0.75F) * 1.6F - 0.3F, 0.0F, 1.0F);
 
         state.animRotation = new Quaternionf(entity.animRotationO)
                 .slerp(entity.animRotation, partialTick)

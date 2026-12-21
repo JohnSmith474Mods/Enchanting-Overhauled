@@ -249,7 +249,7 @@ public class DashGoal extends Goal {
 
         // Scale pursuit horizontal radius with horizontal distance so overhead books dive steeply downward
         double radius = pursuing
-                ? Mth.clamp(horizDist * 0.65D, this.minSafeDistance + 1.5D, 12.0D)
+                ? Math.clamp(horizDist * 0.65D, this.minSafeDistance + 1.5D, 12.0D)
                 : (rangedTarget ? (this.minSafeDistance + 3.5D) : 6.0D);
         Vec3 anchor = pursuing ? targetPos : mobPos;
 

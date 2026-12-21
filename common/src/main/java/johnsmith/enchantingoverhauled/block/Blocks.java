@@ -6,7 +6,7 @@ import net.minecraft.resources.ResourceKey;
 import net.minecraft.resources.Identifier;
 import net.minecraft.util.StringRepresentable;
 import net.minecraft.world.level.block.Block;
-import net.minecraft.world.level.block.SoundType;
+import net.minecraft.world.level.block.sounds.BlockSoundSets;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.material.MapColor;
 
@@ -23,7 +23,7 @@ public enum Blocks implements StringRepresentable {
                     .requiresCorrectToolForDrops()
                     .strength(5.0F, 1200.0F)
                     .lightLevel(state -> 0)
-                    .sound(SoundType.STONE)
+                    .sound(BlockSoundSets.STONE)
                     .noOcclusion()
     ),
     DISTURBED_ENCHANTING_TABLE(
@@ -34,7 +34,7 @@ public enum Blocks implements StringRepresentable {
                     .requiresCorrectToolForDrops()
                     .strength(5.0F, 1200.0F)
                     .lightLevel(state -> 7)
-                    .sound(SoundType.STONE)
+                    .sound(BlockSoundSets.STONE)
                     .noOcclusion()
     );
 

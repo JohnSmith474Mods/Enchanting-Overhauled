@@ -1075,7 +1075,7 @@ public abstract class AbstractFlyingBookEntity extends Monster {
     }
 
     private void tickServerChantingSounds() {
-        float progress = Mth.clamp((float) this.serverStateTicks / 40.0F, 0.0F, 1.0F);
+        float progress = Math.clamp((float) this.serverStateTicks / 40.0F, 0.0F, 1.0F);
         if (this.serverStateTicks == 1) {
             this.level().playSound(
                     null,
@@ -1123,7 +1123,7 @@ public abstract class AbstractFlyingBookEntity extends Monster {
             } while (prevTarget == this.pageFlipT);
         }
         float delta = (this.pageFlipT - this.pageFlip) * 0.4F;
-        delta = Mth.clamp(delta, -0.2F, 0.2F);
+        delta = Math.clamp(delta, -0.2F, 0.2F);
         this.pageFlipA += (delta - this.pageFlipA) * 0.9F;
         this.pageFlip += this.pageFlipA;
     }
@@ -1186,11 +1186,11 @@ public abstract class AbstractFlyingBookEntity extends Monster {
         }
 
         this.altarRot += f2 * 0.4F;
-        this.altarOpen = Mth.clamp(this.altarOpen, 0.0F, 1.0F);
+        this.altarOpen = Math.clamp(this.altarOpen, 0.0F, 1.0F);
         this.altarTime++;
         this.altarOFlip = this.altarFlip;
         float f = (this.altarFlipT - this.altarFlip) * 0.4F;
-        f = Mth.clamp(f, -0.2F, 0.2F);
+        f = Math.clamp(f, -0.2F, 0.2F);
         this.altarFlipA += (f - this.altarFlipA) * 0.9F;
         this.altarFlip += this.altarFlipA;
     }
@@ -1240,7 +1240,7 @@ public abstract class AbstractFlyingBookEntity extends Monster {
 
         if (state.isChanting()) {
             int chantColor = state == BookAnimationState.CHANTING ? 0xFFFFFF : this.getCastSchoolColor();
-            float progress = Mth.clamp((float) this.clientStateTicks / 40.0F, 0.0F, 1.0F);
+            float progress = Math.clamp((float) this.clientStateTicks / 40.0F, 0.0F, 1.0F);
             Vec3 look = this.getChantingDirection();
             Vec3 focus = this.getChantingFocalPoint();
 
@@ -1370,7 +1370,7 @@ public abstract class AbstractFlyingBookEntity extends Monster {
     }
 
     @Override
-    public boolean canBeAffected(MobEffectInstance effectInstance) {
+    public boolean addEffect(MobEffectInstance effectInstance, @Nullable Entity source) {
         var effect = effectInstance.getEffect();
         if (effect.equals(MobEffects.POISON)
                 || effect.equals(MobEffects.REGENERATION)
@@ -1378,7 +1378,7 @@ public abstract class AbstractFlyingBookEntity extends Monster {
                 || effect.equals(MobEffects.INFESTED)) {
             return false;
         }
-        return super.canBeAffected(effectInstance);
+        return super.addEffect(effectInstance, source);
     }
 
     @Override
@@ -1392,7 +1392,7 @@ public abstract class AbstractFlyingBookEntity extends Monster {
     }
 
     @Override
-    protected void checkFallDamage(double y, boolean onGround, BlockState state, BlockPos pos) {
+    protected void checkFallDamage(boolean onGround, BlockState state, BlockPos pos) {
     }
 
     @Override
@@ -1428,17 +1428,17 @@ public abstract class AbstractFlyingBookEntity extends Monster {
         if (this.random.nextFloat() < enchantmentSoundWeight) {
             return SoundEvents.ENCHANTMENT_TABLE_USE;
         }
-        return SoundEvents.BOOK_PAGE_TURN;
+        return SoundEvents.BOOK_PAGE_TURN.value();
     }
 
     @Override
     protected SoundEvent getHurtSound(DamageSource damageSource) {
-        return SoundEvents.BOOK_PAGE_TURN;
+        return SoundEvents.BOOK_PAGE_TURN.value();
     }
 
     @Override
     protected SoundEvent getDeathSound() {
-        return SoundEvents.BOOK_PAGE_TURN;
+        return SoundEvents.BOOK_PAGE_TURN.value();
     }
 
     @Override

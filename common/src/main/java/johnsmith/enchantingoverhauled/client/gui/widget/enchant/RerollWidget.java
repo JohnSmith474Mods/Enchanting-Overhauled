@@ -13,7 +13,7 @@ import net.minecraft.ChatFormatting;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
-import net.minecraft.client.renderer.RenderPipelines;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.MutableComponent;
 import net.minecraft.resources.Identifier;
@@ -111,18 +111,18 @@ public class RerollWidget {
 
         if (rerollEnabled) {
             if (this.isHovered) {
-                context.blit(RenderPipelines.GUI_TEXTURED, REROLL_HIGHLIGHTED_TEXTURE, x, y, 0, 0, layout.rerollButtonWidth(), layout.rerollButtonHeight(), layout.rerollButtonWidth(), layout.rerollButtonHeight());
+                context.blit(GuiPipeline.TEXTURED, REROLL_HIGHLIGHTED_TEXTURE, x, y, 0, 0, layout.rerollButtonWidth(), layout.rerollButtonHeight(), layout.rerollButtonWidth(), layout.rerollButtonHeight());
             } else {
-                context.blit(RenderPipelines.GUI_TEXTURED, REROLL_TEXTURE, x, y, 0, 0, layout.rerollButtonWidth(), layout.rerollButtonHeight(), layout.rerollButtonWidth(), layout.rerollButtonHeight());
+                context.blit(GuiPipeline.TEXTURED, REROLL_TEXTURE, x, y, 0, 0, layout.rerollButtonWidth(), layout.rerollButtonHeight(), layout.rerollButtonWidth(), layout.rerollButtonHeight());
             }
             if (costIndex < ENABLED_LEVEL_SPRITES.length) {
-                context.blitSprite(RenderPipelines.GUI_TEXTURED, ENABLED_LEVEL_SPRITES[costIndex], x + layout.rerollCostXOffset(), y + layout.rerollCostYOffset(), layout.rerollCostWidth(), layout.rerollCostHeight());
+                context.blitSprite(GuiPipeline.TEXTURED, ENABLED_LEVEL_SPRITES[costIndex], x + layout.rerollCostXOffset(), y + layout.rerollCostYOffset(), layout.rerollCostWidth(), layout.rerollCostHeight());
             }
         } else {
-            context.blit(RenderPipelines.GUI_TEXTURED, REROLL_DISABLED_TEXTURE, x, y, 0, 0, layout.rerollButtonWidth(), layout.rerollButtonHeight(), layout.rerollButtonWidth(), layout.rerollButtonHeight());
+            context.blit(GuiPipeline.TEXTURED, REROLL_DISABLED_TEXTURE, x, y, 0, 0, layout.rerollButtonWidth(), layout.rerollButtonHeight(), layout.rerollButtonWidth(), layout.rerollButtonHeight());
             boolean showDisabledCost = !targetIsEmpty && targetIsEnchantable && canReroll;
             if (showDisabledCost && costIndex < DISABLED_LEVEL_SPRITES.length) {
-                context.blitSprite(RenderPipelines.GUI_TEXTURED, DISABLED_LEVEL_SPRITES[costIndex], x + layout.rerollCostXOffset(), y + layout.rerollCostYOffset(), layout.rerollCostWidth(), layout.rerollCostHeight());
+                context.blitSprite(GuiPipeline.TEXTURED, DISABLED_LEVEL_SPRITES[costIndex], x + layout.rerollCostXOffset(), y + layout.rerollCostYOffset(), layout.rerollCostWidth(), layout.rerollCostHeight());
             }
         }
     }

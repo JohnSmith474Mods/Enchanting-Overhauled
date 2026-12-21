@@ -92,8 +92,8 @@ public final class RoostedBookRenderer {
         poseStack.rotateDegrees(Axis.ZP, 80.0F);
 
         float flip = Mth.lerp(partialTick, entity.altarOFlip, entity.altarFlip);
-        float rightPageFlip = Mth.clamp(Mth.frac(flip + 0.25F) * 1.6F - 0.3F, 0.0F, 1.0F);
-        float leftPageFlip = Mth.clamp(Mth.frac(flip + 0.75F) * 1.6F - 0.3F, 0.0F, 1.0F);
+        float rightPageFlip = Math.clamp(Mth.frac(flip + 0.25F) * 1.6F - 0.3F, 0.0F, 1.0F);
+        float leftPageFlip = Math.clamp(Mth.frac(flip + 0.75F) * 1.6F - 0.3F, 0.0F, 1.0F);
         float openness = Mth.lerp(partialTick, entity.altarOOpen, entity.altarOpen);
 
         BookModel.State bookState = BookModel.State.forAnimation(time, rightPageFlip, leftPageFlip, openness);

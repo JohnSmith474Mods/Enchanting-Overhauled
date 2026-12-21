@@ -71,7 +71,7 @@ public class BookMoveControl extends FlyingMoveControl {
             if (state.isChanting() && target != null && target.isAlive()) {
                 double minSafeY = getMinimumSafeCombatAltitude(target);
                 if (this.book.getY() < minSafeY - 0.25D && hasHeadroom(this.book, this.book.getY() + 0.8D)) {
-                    double climb = Mth.clamp((minSafeY - this.book.getY()) * 0.09D, 0.025D, 0.1D);
+                    double climb = Math.clamp((minSafeY - this.book.getY()) * 0.09D, 0.025D, 0.1D);
                     damped = new Vec3(damped.x, Math.max(damped.y, climb), damped.z);
                 }
             }
@@ -220,9 +220,9 @@ public class BookMoveControl extends FlyingMoveControl {
         if (dy > 0.12D) {
             boolean meleeThreatBelow = !rangedTarget && horizDist < 6.0D;
             double maxClimb = meleeThreatBelow ? 0.25D : 0.16D;
-            verticalSpeed = Mth.clamp(dy * 0.22D, 0.06D, maxClimb);
+            verticalSpeed = Math.clamp(dy * 0.22D, 0.06D, maxClimb);
         } else {
-            verticalSpeed = Mth.clamp(dy * 0.08D, -0.06D, 0.12D);
+            verticalSpeed = Math.clamp(dy * 0.08D, -0.06D, 0.12D);
         }
 
         Vec3 desiredVel = tangent.scale(strafeSpeed)

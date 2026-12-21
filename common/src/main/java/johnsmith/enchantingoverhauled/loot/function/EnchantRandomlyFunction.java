@@ -20,6 +20,7 @@ import net.minecraft.world.item.Items;
 import net.minecraft.world.item.enchantment.Enchantment;
 import net.minecraft.world.item.enchantment.ItemEnchantments;
 import net.minecraft.world.level.storage.loot.LootContext;
+import net.minecraft.world.level.storage.loot.ValidationContext;
 import net.minecraft.world.level.storage.loot.functions.LootItemConditionalFunction;
 import net.minecraft.world.level.storage.loot.predicates.LootItemCondition;
 
@@ -91,6 +92,10 @@ public class EnchantRandomlyFunction extends LootItemConditionalFunction {
         }
 
         return output;
+    }
+
+    @Override
+    protected void validateCustom(ValidationContext context) {
     }
 
     @Override

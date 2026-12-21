@@ -183,7 +183,7 @@ public class MagicMissileEntity extends ThrowableProjectile {
             if (vel.horizontalDistanceSqr() > 1.0E-4D) {
                 double dx = target.getX() - start.x;
                 double dz = target.getZ() - start.z;
-                double t = Mth.clamp((dx * vel.x + dz * vel.z) / vel.horizontalDistanceSqr(), 0.0D, 1.5D);
+                double t = Math.clamp((dx * vel.x + dz * vel.z) / vel.horizontalDistanceSqr(), 0.0D, 1.5D);
                 return start.add(vel.scale(t));
             }
             return result.getLocation();

@@ -44,7 +44,7 @@ public record EnchantedPageTrade(
                 commonTag
         );
 
-        int cost = Mth.clamp(
+        int cost = Math.clamp(
                 Config.ENCHANTED_PAGE_TRADE_MIN_COST_MODIFIER.get() + random.nextInt(Config.ENCHANTED_PAGE_TRADE_MAX_COST_MODIFIER.get()),
                 1,
                 Config.ENCHANTED_PAGE_TRADE_MAX_COST_MODIFIER.get()

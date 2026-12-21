@@ -2,6 +2,7 @@ package johnsmith.enchantingoverhauled.client.gui.sound;
 
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.resources.sounds.SimpleSoundInstance;
+import net.minecraft.core.registries.BuiltInRegistries;
 
 /**
  * A sealed interface following the Command pattern for executing UI sound effects.
@@ -23,7 +24,7 @@ public sealed interface SoundEffectData permits
     record SoundEvent(net.minecraft.sounds.SoundEvent event, float pitch, float volume) implements SoundEffectData {
         @Override
         public void play() {
-            Minecraft.getInstance().getSoundManager().play(SimpleSoundInstance.forUI(this.event, this.pitch, this.volume));
+            Minecraft.getInstance().getSoundManager().play(SimpleSoundInstance.forUI(BuiltInRegistries.SOUND_EVENT.wrapAsHolder(this.event), this.pitch, this.volume));
         }
     }
 
@@ -33,7 +34,7 @@ public sealed interface SoundEffectData permits
     record HolderReference(net.minecraft.core.Holder.Reference<net.minecraft.sounds.SoundEvent> event, float pitch, float volume) implements SoundEffectData {
         @Override
         public void play() {
-            Minecraft.getInstance().getSoundManager().play(SimpleSoundInstance.forUI(this.event.value(), this.pitch, this.volume));
+            Minecraft.getInstance().getSoundManager().play(SimpleSoundInstance.forUI(this.event, this.pitch, this.volume));
         }
     }
 
@@ -43,7 +44,7 @@ public sealed interface SoundEffectData permits
     record Holder(net.minecraft.core.Holder<net.minecraft.sounds.SoundEvent> event, float pitch, float volume) implements SoundEffectData {
         @Override
         public void play() {
-            Minecraft.getInstance().getSoundManager().play(SimpleSoundInstance.forUI(this.event.value(), this.pitch, this.volume));
+            Minecraft.getInstance().getSoundManager().play(SimpleSoundInstance.forUI(this.event, this.pitch, this.volume));
         }
     }
 }

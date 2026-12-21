@@ -59,7 +59,7 @@ public record EnchantmentMenuSyncPayload(int containerId, List<EnchantContext> c
         public EnchantmentInstance decode(RegistryFriendlyByteBuf buf) {
             Identifier loc = Identifier.STREAM_CODEC.decode(buf);
             int level = buf.readVarInt();
-            Holder<Enchantment> holder = buf.registryAccess()
+            Holder<Enchantment> holder = buf.registries()
                     .lookupOrThrow(Registries.ENCHANTMENT)
                     .get(ResourceKey.create(Registries.ENCHANTMENT, loc))
                     .orElseThrow();

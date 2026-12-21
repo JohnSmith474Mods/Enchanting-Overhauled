@@ -58,7 +58,7 @@ public class SgaRuneParticle extends SingleQuadParticle {
         }
         Vec3 delta = to.subtract(from);
         double dist = delta.length();
-        int travelTicks = Mth.clamp((int) (dist * 5.5D), 14, 42);
+        int travelTicks = Math.clamp((int) (dist * 5.5D), 14, 42);
         double vx = delta.x / (double) travelTicks;
         double vy = (delta.y / (double) travelTicks) + 0.012D;
         double vz = delta.z / (double) travelTicks;

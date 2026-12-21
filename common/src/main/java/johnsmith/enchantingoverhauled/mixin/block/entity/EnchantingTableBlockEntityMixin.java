@@ -3,7 +3,7 @@ package johnsmith.enchantingoverhauled.mixin.block.entity;
 import johnsmith.enchantingoverhauled.api.accessor.TomeStorageAccessor;
 
 import net.minecraft.core.BlockPos;
-import net.minecraft.core.HolderLookup;
+import net.minecraft.core.HolderGetter;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.protocol.Packet;
 import net.minecraft.network.protocol.game.ClientGamePacketListener;
@@ -118,7 +118,7 @@ public abstract class EnchantingTableBlockEntityMixin extends BlockEntity implem
      * @return The NBT compound tag containing custom data.
      */
     @Override
-    public CompoundTag getUpdateTag(HolderLookup.Provider registries) {
+    public CompoundTag getUpdateTag(HolderGetter.Provider registries) {
         return this.saveCustomOnly(registries);
     }
 }

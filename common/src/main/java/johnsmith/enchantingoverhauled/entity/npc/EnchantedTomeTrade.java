@@ -44,7 +44,7 @@ public record EnchantedTomeTrade(
                 commonTag
         );
 
-        int cost = Mth.clamp(
+        int cost = Math.clamp(
                 Config.ENCHANTED_TOME_TRADE_MIN_COST_MODIFIER.get() + random.nextInt(Config.ENCHANTED_TOME_TRADE_MAX_COST_MODIFIER.get()),
                 1,
                 Config.ENCHANTED_TOME_TRADE_MAX_COST_MODIFIER.get()

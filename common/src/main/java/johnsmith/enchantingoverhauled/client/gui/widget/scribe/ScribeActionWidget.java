@@ -6,7 +6,7 @@ import johnsmith.enchantingoverhauled.menu.scribe.controller.ScribeInput;
 import net.minecraft.ChatFormatting;
 import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
-import net.minecraft.client.renderer.RenderPipelines;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.MutableComponent;
 import net.minecraft.resources.Identifier;
@@ -68,7 +68,7 @@ public class ScribeActionWidget {
 
         Identifier texture = affordable ? (this.isHovered ? ScribeActionWidgetTheme.TEX_HIGHLIGHTED : ScribeActionWidgetTheme.TEX_ENABLED) : ScribeActionWidgetTheme.TEX_DISABLED;
 
-        guiGraphics.blit(RenderPipelines.GUI_TEXTURED, texture, x, y, 0, 0, width, height, width, height);
+        guiGraphics.blit(GuiPipeline.TEXTURED, texture, x, y, 0, 0, width, height, width, height);
 
         Component text = this.theme.textProvider().apply(this.gridData);
 

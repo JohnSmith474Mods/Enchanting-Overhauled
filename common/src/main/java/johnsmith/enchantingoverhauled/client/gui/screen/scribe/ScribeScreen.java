@@ -19,7 +19,7 @@ import johnsmith.enchantingoverhauled.client.gui.sound.scribe.ScribeSoundEffectS
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
 import net.minecraft.client.input.MouseButtonEvent;
-import net.minecraft.client.renderer.RenderPipelines;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 import net.minecraft.sounds.SoundEvents;
@@ -175,8 +175,10 @@ public class ScribeScreen extends AbstractContainerScreen<ScribeMenu> {
     }
 
     @Override
-    public void extractRenderState(@NotNull GuiGraphicsExtractor guiGraphics, int mouseX, int mouseY, float partialTick) {
-        super.extractRenderState(guiGraphics, mouseX, mouseY, partialTick);
+    public void extractRenderState(@NotNull GuiGraphicsExtractor guiGraphics) {
+        super.extractRenderState(guiGraphics);
+        int mouseX = guiGraphics.mouseX();
+        int mouseY = guiGraphics.mouseY();
 
         ScribeGameState state = this.menu.getGridData().getGameState();
 
@@ -206,11 +208,13 @@ public class ScribeScreen extends AbstractContainerScreen<ScribeMenu> {
     }
 
     @Override
-    public void extractBackground(@NotNull GuiGraphicsExtractor guiGraphics, int mouseX, int mouseY, float partialTick) {
-        super.extractBackground(guiGraphics, mouseX, mouseY, partialTick);
-        guiGraphics.blit(RenderPipelines.GUI_TEXTURED, BACKGROUND_TEXTURE, this.leftPos, this.topPos, 0, 0, this.imageWidth, this.imageHeight, 256, 256);
+    public void extractBackground(@NotNull GuiGraphicsExtractor guiGraphics) {
+        super.extractBackground(guiGraphics);
+        int mouseX = guiGraphics.mouseX();
+        int mouseY = guiGraphics.mouseY();
+        guiGraphics.blit(GuiPipeline.TEXTURED, BACKGROUND_TEXTURE, this.leftPos, this.topPos, 0, 0, this.imageWidth, this.imageHeight, 256, 256);
         Identifier innerBg = this.menu.getGridData().isTome() ? TOME_BACKGROUND : BOOK_BACKGROUND;
-        guiGraphics.blit(RenderPipelines.GUI_TEXTURED, innerBg, this.leftPos + 4, this.topPos + 17, 0, 0, 165, 85, 165, 85);
+        guiGraphics.blit(GuiPipeline.TEXTURED, innerBg, this.leftPos + 4, this.topPos + 17, 0, 0, 165, 85, 165, 85);
 
         ScribeGameState state = this.menu.getGridData().getGameState();
 
@@ -229,10 +233,10 @@ public class ScribeScreen extends AbstractContainerScreen<ScribeMenu> {
         }
 
         if (!this.menu.getSlot(0).hasItem()) {
-            guiGraphics.blit(RenderPipelines.GUI_TEXTURED, EMPTY_SLOT_SOURCE_TEXTURE, this.leftPos + 8, this.topPos + 108, 0, 0, 16, 16, 16, 16);
+            guiGraphics.blit(GuiPipeline.TEXTURED, EMPTY_SLOT_SOURCE_TEXTURE, this.leftPos + 8, this.topPos + 108, 0, 0, 16, 16, 16, 16);
         }
         if (!this.menu.getSlot(1).hasItem()) {
-            guiGraphics.blit(RenderPipelines.GUI_TEXTURED, EMPTY_SLOT_FUEL_TEXTURE, this.leftPos + 26, this.topPos + 108, 0, 0, 16, 16, 16, 16);
+            guiGraphics.blit(GuiPipeline.TEXTURED, EMPTY_SLOT_FUEL_TEXTURE, this.leftPos + 26, this.topPos + 108, 0, 0, 16, 16, 16, 16);
         }
 
         if (this.actionWidget != null) {

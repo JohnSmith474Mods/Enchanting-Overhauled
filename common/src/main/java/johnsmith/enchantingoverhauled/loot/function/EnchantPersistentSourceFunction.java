@@ -13,6 +13,7 @@ import net.minecraft.core.registries.codec.RegistryCodecs;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.enchantment.Enchantment;
 import net.minecraft.world.level.storage.loot.LootContext;
+import net.minecraft.world.level.storage.loot.ValidationContext;
 import net.minecraft.world.level.storage.loot.functions.LootItemConditionalFunction;
 import net.minecraft.world.level.storage.loot.predicates.LootItemCondition;
 
@@ -51,6 +52,10 @@ public class EnchantPersistentSourceFunction extends LootItemConditionalFunction
 
         // EnchantmentLib.applyTomeEnchantments inherently writes strictly to STORED_ENCHANTMENTS
         return EnchantedTomeItem.applyTomeEnchantments(stack, candidates, context.getRandom());
+    }
+
+    @Override
+    protected void validateCustom(ValidationContext context) {
     }
 
     @Override

@@ -745,7 +745,7 @@ public class MirageEntity extends Mob {
         double centerZ = this.getZ();
 
         if (state.isChanting()) {
-            float progress = Mth.clamp((float) book.getClientStateTicks() / 40.0F, 0.0F, 1.0F);
+            float progress = Math.clamp((float) book.getClientStateTicks() / 40.0F, 0.0F, 1.0F);
             Vec3 look = book.getChantingDirection();
             double floatBob = Math.sin((this.tickCount + this.getId() * 5) * 0.18D) * 0.06D;
             Vec3 focus = new Vec3(

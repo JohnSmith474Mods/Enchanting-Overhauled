@@ -54,10 +54,10 @@ public class WindBurst {
                                     LevelBasedValue.constant(3.5F),
                                     false,
                                     ExplosionInteraction.TRIGGER,
-                                    ParticleTypes.GUST_EMITTER_SMALL,
-                                    ParticleTypes.GUST_EMITTER_LARGE,
+                                    Optional.of(ParticleTypes.GUST_EMITTER_SMALL),
+                                    Optional.of(ParticleTypes.GUST_EMITTER_LARGE),
                                     WeightedList.of(),
-                                    SoundEvents.WIND_CHARGE_BURST
+                                    Optional.of(SoundEvents.WIND_CHARGE_BURST)
                             ),
                             LootItemEntityPropertyCondition.hasProperties(
                                     LootContext.EntityTarget.DIRECT_ATTACKER,

@@ -71,7 +71,7 @@ public class ScribeMenu extends AbstractContainerMenu {
 
         // Add a ghost slot for the target book so the client can read its item stack
         Container targetContainer = new SimpleContainer(1);
-        this.addSlot(new Slot(targetContainer, 0, -1000, -1000) {
+        this.addSlot(new Slot(targetContainer, 0, -1000, -1000, Slot.Section.CONTAINER) {
             @Override
             public boolean mayPlace(@NotNull ItemStack stack) { return false; }
 
@@ -96,11 +96,11 @@ public class ScribeMenu extends AbstractContainerMenu {
     private void addPlayerInventory(Inventory playerInventory) {
         for (int i = 0; i < 3; ++i) {
             for (int j = 0; j < 9; ++j) {
-                this.addSlot(new Slot(playerInventory, j + i * 9 + 9, 8 + j * 18, 146 + i * 18));
+                this.addSlot(new Slot(playerInventory, j + i * 9 + 9, 8 + j * 18, 146 + i * 18, Slot.Section.INVENTORY));
             }
         }
         for (int k = 0; k < 9; ++k) {
-            this.addSlot(new Slot(playerInventory, k, 8 + k * 18, 204));
+            this.addSlot(new Slot(playerInventory, k, 8 + k * 18, 204, Slot.Section.HOTBAR));
         }
     }
 

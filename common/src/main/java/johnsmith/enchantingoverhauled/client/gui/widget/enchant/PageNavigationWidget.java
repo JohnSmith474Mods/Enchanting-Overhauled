@@ -8,7 +8,7 @@ import johnsmith.enchantingoverhauled.menu.enchant.EnchantmentMenu;
 import com.mojang.blaze3d.platform.InputConstants;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
-import net.minecraft.client.renderer.RenderPipelines;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.resources.Identifier;
 import net.minecraft.sounds.SoundEvents;
 
@@ -100,7 +100,7 @@ public class PageNavigationWidget {
         if (canGoBack) {
             prevTex = this.isPrevHovered ? PAGE_BACKWARD_HIGHLIGHTED_TEXTURE : PAGE_BACKWARD_TEXTURE;
         }
-        context.blit(RenderPipelines.GUI_TEXTURED, prevTex, prevX, prevY, 0, 0, layout.backwardButtonWidth(), layout.backwardButtonHeight(), layout.backwardButtonWidth(), layout.backwardButtonHeight());
+        context.blit(GuiPipeline.TEXTURED, prevTex, prevX, prevY, 0, 0, layout.backwardButtonWidth(), layout.backwardButtonHeight(), layout.backwardButtonWidth(), layout.backwardButtonHeight());
 
         // --- Forward Button (>) ---
         int nextX = alignX + layout.forwardXOffset();
@@ -112,7 +112,7 @@ public class PageNavigationWidget {
         if (canGoForward) {
             nextTex = this.isNextHovered ? PAGE_FORWARD_HIGHLIGHTED_TEXTURE : PAGE_FORWARD_TEXTURE;
         }
-        context.blit(RenderPipelines.GUI_TEXTURED, nextTex, nextX, nextY, 0, 0, layout.forwardButtonWidth(), layout.forwardButtonHeight(), layout.forwardButtonWidth(), layout.forwardButtonHeight());
+        context.blit(GuiPipeline.TEXTURED, nextTex, nextX, nextY, 0, 0, layout.forwardButtonWidth(), layout.forwardButtonHeight(), layout.forwardButtonWidth(), layout.forwardButtonHeight());
     }
 
     /**
@@ -189,7 +189,7 @@ public class PageNavigationWidget {
             this.offsetUpdater.accept(newOffset);
             this.onPageChanged.run();
 
-            Minecraft.getInstance().getSoundManager().play(net.minecraft.client.resources.sounds.SimpleSoundInstance.forUI(SoundEvents.BOOK_PAGE_TURN, 1.0F));
+            Minecraft.getInstance().getSoundManager().play(net.minecraft.client.resources.sounds.SimpleSoundInstance.forUI(SoundEvents.BOOK_PAGE_TURN));
             return true;
         }
         return false;

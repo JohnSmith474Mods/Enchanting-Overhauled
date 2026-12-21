@@ -21,7 +21,7 @@ import net.minecraft.ChatFormatting;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
 import net.minecraft.client.input.MouseButtonEvent;
-import net.minecraft.client.renderer.RenderPipelines;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.FontDescription;
 import net.minecraft.network.chat.Style;
@@ -225,27 +225,27 @@ public class EnchantmentScreen extends AbstractContainerScreen<EnchantmentMenu> 
     /**
      * Renders the background texture, empty slot ghosts, widgets, and the experience bar.
      *
-     * @param context     The GUI graphics context.
-     * @param partialTick The partial tick time for animations.
-     * @param mouseX      The current mouse X coordinate.
-     * @param mouseY      The current mouse Y coordinate.
+     * @param context The GUI graphics context.
      */
     @Override
-    public void extractBackground(@NotNull GuiGraphicsExtractor context, int mouseX, int mouseY, float partialTick) {
-        super.extractBackground(context, mouseX, mouseY, partialTick);
+    public void extractBackground(@NotNull GuiGraphicsExtractor context) {
+        super.extractBackground(context);
+        int mouseX = context.mouseX();
+        int mouseY = context.mouseY();
+        float partialTick = context.partialTicks();
         int alignX = this.leftPos;
         int alignY = this.topPos;
 
-        context.blit(RenderPipelines.GUI_TEXTURED, BACKGROUND_TEXTURE, alignX, alignY, 0, 0, this.imageWidth, this.imageHeight, 256, 256);
+        context.blit(GuiPipeline.TEXTURED, BACKGROUND_TEXTURE, alignX, alignY, 0, 0, this.imageWidth, this.imageHeight, 256, 256);
 
         if (!this.menu.getSlot(0).hasItem()) {
-            context.blit(RenderPipelines.GUI_TEXTURED, EMPTY_SLOT_TARGET_TEXTURE, alignX + this.menu.getSlot(0).x, alignY + this.menu.getSlot(0).y, 0, 0, 16, 16, 16, 16);
+            context.blit(GuiPipeline.TEXTURED, EMPTY_SLOT_TARGET_TEXTURE, alignX + this.menu.getSlot(0).x, alignY + this.menu.getSlot(0).y, 0, 0, 16, 16, 16, 16);
         }
         if (!this.menu.getSlot(1).hasItem()) {
-            context.blit(RenderPipelines.GUI_TEXTURED, EMPTY_SLOT_FUEL_TEXTURE, alignX + this.menu.getSlot(1).x, alignY + this.menu.getSlot(1).y, 0, 0, 16, 16, 16, 16);
+            context.blit(GuiPipeline.TEXTURED, EMPTY_SLOT_FUEL_TEXTURE, alignX + this.menu.getSlot(1).x, alignY + this.menu.getSlot(1).y, 0, 0, 16, 16, 16, 16);
         }
         if (!this.menu.getSlot(2).hasItem()) {
-            context.blit(RenderPipelines.GUI_TEXTURED, EMPTY_SLOT_SOURCE_TEXTURE, alignX + this.menu.getSlot(2).x, alignY + this.menu.getSlot(2).y, 0, 0, 16, 16, 16, 16);
+            context.blit(GuiPipeline.TEXTURED, EMPTY_SLOT_SOURCE_TEXTURE, alignX + this.menu.getSlot(2).x, alignY + this.menu.getSlot(2).y, 0, 0, 16, 16, 16, 16);
         }
 
         for (EnchantWidget widget : this.enchantmentWidgets) {
@@ -267,11 +267,9 @@ public class EnchantmentScreen extends AbstractContainerScreen<EnchantmentMenu> 
      * Renders the labels for the screen, adjusting inventory title placement due to height adjustments.
      *
      * @param graphics The GUI graphics context.
-     * @param mouseX   The current mouse X coordinate.
-     * @param mouseY   The current mouse Y coordinate.
      */
     @Override
-    protected void extractLabels(final @NotNull GuiGraphicsExtractor graphics, final int mouseX, final int mouseY) {
+    protected void extractLabels(final @NotNull GuiGraphicsExtractor graphics) {
         graphics.text(font, title, titleLabelX, titleLabelY, 0xFF404040, false);
         graphics.text(font, playerInventoryTitle, inventoryLabelX, inventoryLabelY, 0xFF404040, false);
     }
@@ -280,14 +278,13 @@ public class EnchantmentScreen extends AbstractContainerScreen<EnchantmentMenu> 
      * Top-level render call. Ensures the background is drawn, delegates to super for children,
      * and evaluates tooltips based on the hovered widget.
      *
-     * @param context     The GUI graphics context.
-     * @param mouseX      The current mouse X coordinate.
-     * @param mouseY      The current mouse Y coordinate.
-     * @param partialTick The partial tick time for animations.
+     * @param context The GUI graphics context.
      */
     @Override
-    public void extractRenderState(@NotNull GuiGraphicsExtractor context, int mouseX, int mouseY, float partialTick) {
-        super.extractRenderState(context, mouseX, mouseY, partialTick);
+    public void extractRenderState(@NotNull GuiGraphicsExtractor context) {
+        super.extractRenderState(context);
+        int mouseX = context.mouseX();
+        int mouseY = context.mouseY();
 
         boolean isCreative = this.minecraft != null && this.minecraft.player != null && this.minecraft.player.isCreative();
         int lapisCount = this.menu.getSlot(1).getItem().getCount();
@@ -367,13 +364,13 @@ public class EnchantmentScreen extends AbstractContainerScreen<EnchantmentMenu> 
         int barX = alignX + this.layout.experienceBarXOffset();
         int barY = alignY + this.layout.experienceBarYOffset();
 
-        context.blit(RenderPipelines.GUI_TEXTURED, EXPERIENCE_BAR_INACTIVE, barX, barY, 0, 0, this.layout.experienceBarWidth(), this.layout.experienceBarHeight(), this.layout.experienceBarWidth(), this.layout.experienceBarHeight());
+        context.blit(GuiPipeline.TEXTURED, EXPERIENCE_BAR_INACTIVE, barX, barY, 0, 0, this.layout.experienceBarWidth(), this.layout.experienceBarHeight(), this.layout.experienceBarWidth(), this.layout.experienceBarHeight());
 
         float progress = this.minecraft.player.experienceProgress;
         int activeWidth = (int) (progress * (float) this.layout.experienceBarWidth());
 
         if (activeWidth > 0) {
-            context.blit(RenderPipelines.GUI_TEXTURED, EXPERIENCE_BAR_ACTIVE, barX, barY, 0, 0, activeWidth, this.layout.experienceBarHeight(), this.layout.experienceBarWidth(), this.layout.experienceBarHeight());
+            context.blit(GuiPipeline.TEXTURED, EXPERIENCE_BAR_ACTIVE, barX, barY, 0, 0, activeWidth, this.layout.experienceBarHeight(), this.layout.experienceBarWidth(), this.layout.experienceBarHeight());
         }
 
         int playerLevel = this.minecraft.player.experienceLevel;

@@ -75,7 +75,7 @@ public enum ScribeSlot {
      */
     public static Slot create(ScribeSlot slotType, Container container, ScribeGridData gridData) {
         return switch (slotType) {
-            case SOURCE -> new Slot(container, slotType.index(), slotType.x(), slotType.y()) {
+            case SOURCE -> new Slot(container, slotType.index(), slotType.x(), slotType.y(), Slot.Section.INPUT) {
                 @Override
                 public boolean mayPlace(@NotNull ItemStack stack) {
                     return stack.has(DataComponents.STORED_ENCHANTMENTS) && gridData.getGameState().ordinal() < ScribeGameState.PENDING.ordinal();
@@ -91,7 +91,7 @@ public enum ScribeSlot {
                     return gridData.getGameState().ordinal() < ScribeGameState.PENDING.ordinal();
                 }
             };
-            case FUEL -> new Slot(container, slotType.index(), slotType.x(), slotType.y()) {
+            case FUEL -> new Slot(container, slotType.index(), slotType.x(), slotType.y(), Slot.Section.FUEL) {
                 @Override
                 public boolean mayPlace(@NotNull ItemStack stack) {
                     return stack.is(Tags.ENCHANTING_FUEL) && gridData.getGameState().ordinal() < ScribeGameState.PENDING.ordinal();

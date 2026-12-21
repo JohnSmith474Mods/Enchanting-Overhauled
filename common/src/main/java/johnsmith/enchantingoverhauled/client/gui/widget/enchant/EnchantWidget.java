@@ -14,7 +14,7 @@ import johnsmith.enchantingoverhauled.menu.enchant.EnchantmentMenu;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
-import net.minecraft.client.renderer.RenderPipelines;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.MutableComponent;
 import net.minecraft.network.chat.Style;
@@ -265,7 +265,7 @@ public sealed abstract class EnchantWidget permits
         protected void renderWidget(GuiGraphicsExtractor context, int mouseX, int mouseY, float partialTick) {
             // Fall back to the default table source texture to fill the blank space
             Identifier disabledTex = this.usePlainBackground ? EnchantmentSource.TABLE.disabledTexture : EnchantmentSource.TABLE.getDisabledTexture(this.texIndex);
-            context.blit(RenderPipelines.GUI_TEXTURED, disabledTex, this.x, this.y, 0, 0, this.layout.buttonWidth(), this.layout.buttonHeight(), this.layout.buttonWidth(), this.layout.buttonHeight());
+            context.blit(GuiPipeline.TEXTURED, disabledTex, this.x, this.y, 0, 0, this.layout.buttonWidth(), this.layout.buttonHeight(), this.layout.buttonWidth(), this.layout.buttonHeight());
         }
         // endregion
     }
@@ -384,8 +384,8 @@ public sealed abstract class EnchantWidget permits
                 levelSprite = ENABLED_LEVEL_SPRITES[costIndex];
             }
 
-            context.blit(RenderPipelines.GUI_TEXTURED, textureToDraw, this.x, this.y, 0, 0, this.layout.buttonWidth(), this.layout.buttonHeight(), this.layout.buttonWidth(), this.layout.buttonHeight());
-            context.blitSprite(RenderPipelines.GUI_TEXTURED, levelSprite, this.x + this.layout.costXOffset(), this.y + this.layout.costYOffset(), this.layout.costWidth(), this.layout.costHeight());
+            context.blit(GuiPipeline.TEXTURED, textureToDraw, this.x, this.y, 0, 0, this.layout.buttonWidth(), this.layout.buttonHeight(), this.layout.buttonWidth(), this.layout.buttonHeight());
+            context.blitSprite(GuiPipeline.TEXTURED, levelSprite, this.x + this.layout.costXOffset(), this.y + this.layout.costYOffset(), this.layout.costWidth(), this.layout.costHeight());
 
             MutableComponent displayComponent = this.getFormattedEnchantmentName(source);
 
@@ -473,14 +473,14 @@ public sealed abstract class EnchantWidget permits
         protected void renderWidget(GuiGraphicsExtractor context, int mouseX, int mouseY, float partialTick) {
             EnchantmentSource source = this.state.visualSource();
             Identifier disabledTex = this.usePlainBackground ? source.disabledTexture : source.getDisabledTexture(this.texIndex);
-            context.blit(RenderPipelines.GUI_TEXTURED, disabledTex, this.x, this.y, 0, 0, this.layout.buttonWidth(), this.layout.buttonHeight(), this.layout.buttonWidth(), this.layout.buttonHeight());
+            context.blit(GuiPipeline.TEXTURED, disabledTex, this.x, this.y, 0, 0, this.layout.buttonWidth(), this.layout.buttonHeight(), this.layout.buttonWidth(), this.layout.buttonHeight());
 
             if (this.state.enchantment().isEmpty()) {
                 return;
             }
 
             int costIndex = Math.max(0, this.state.xpCost() - 1);
-            context.blitSprite(RenderPipelines.GUI_TEXTURED, DISABLED_LEVEL_SPRITES[costIndex], this.x + this.layout.costXOffset(), this.y + this.layout.costYOffset(), this.layout.costWidth(), this.layout.costHeight());
+            context.blitSprite(GuiPipeline.TEXTURED, DISABLED_LEVEL_SPRITES[costIndex], this.x + this.layout.costXOffset(), this.y + this.layout.costYOffset(), this.layout.costWidth(), this.layout.costHeight());
 
             Minecraft minecraft = Minecraft.getInstance();
             Font font = minecraft.font;
@@ -572,7 +572,7 @@ public sealed abstract class EnchantWidget permits
             if (this.state.enchantment().isEmpty()) {
                 return;
             }
-            context.blit(RenderPipelines.GUI_TEXTURED, ENCHANTMENT_SLOT_MAXED_OUT_TEXTURE, this.x, this.y, 0, 0, this.layout.buttonWidth(), this.layout.buttonHeight(), this.layout.buttonWidth(), this.layout.buttonHeight());
+            context.blit(GuiPipeline.TEXTURED, ENCHANTMENT_SLOT_MAXED_OUT_TEXTURE, this.x, this.y, 0, 0, this.layout.buttonWidth(), this.layout.buttonHeight(), this.layout.buttonWidth(), this.layout.buttonHeight());
 
             MutableComponent displayComponent = this.getFormattedEnchantmentName(EnchantmentSource.NONE);
             Style maxedStyle = Style.EMPTY.withColor(ENCHANTMENT_MAXED_OUT_TEXT_COLOR);
@@ -652,7 +652,7 @@ public sealed abstract class EnchantWidget permits
             if (this.state.enchantment().isEmpty()) {
                 return;
             }
-            context.blit(RenderPipelines.GUI_TEXTURED, ENCHANTMENT_SLOT_OVER_ENCHANTED_TEXTURE, this.x, this.y, 0, 0, this.layout.buttonWidth(), this.layout.buttonHeight(), this.layout.buttonWidth(), this.layout.buttonHeight());
+            context.blit(GuiPipeline.TEXTURED, ENCHANTMENT_SLOT_OVER_ENCHANTED_TEXTURE, this.x, this.y, 0, 0, this.layout.buttonWidth(), this.layout.buttonHeight(), this.layout.buttonWidth(), this.layout.buttonHeight());
 
             MutableComponent displayComponent = this.getFormattedEnchantmentName(EnchantmentSource.NONE);
             Style overleveledStyle = Style.EMPTY.withColor(ENCHANTMENT_OVER_ENCHANTED_TEXT_COLOR);

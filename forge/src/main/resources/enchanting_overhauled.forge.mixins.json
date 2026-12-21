@@ -12,7 +12,9 @@
     "menu.ForgeAnvilMenuMixin",
     "menu.AnvilMenuCreateResultMixin"
   ],
-  "client": [],
+  "client": [
+    "client.particle.ParticleResourcesInvoker"
+  ],
   "server": [],
   "injectors": {
     "defaultRequire": 1
