@@ -54,9 +54,12 @@ publishMods {
     file = jar.archiveFile
     changelog = rootProject.file("CHANGELOG.md").text
     type = STABLE
-    dryRun = gradle.startParameter.taskNames.contains("dryRunPublish")
+    dryRun = gradle.startParameter.taskNames.any { it == "dryRunPublish" || it.endsWith(":dryRunPublish") }
 
     modLoaders.add(project.name)
+    if (project.name == "fabric") {
+        modLoaders.add("quilt")
+    }
 
     modrinth {
         accessToken = System.getenv("MODRINTH_TOKEN") ?: "mock_token"
@@ -70,6 +73,15 @@ publishMods {
         minecraftVersionRange {
             start = rootProject.minecraft_version
             end = rootProject.minecraft_version_supremum
+        }
+
+        if (project.name == "fabric") {
+            requires {
+                id = rootProject.fabric_api_project_id
+            }
+            optional {
+                id = rootProject.modmenu_project_id
+            }
         }
 
         requires {
@@ -107,6 +119,11 @@ publishMods {
 
         client = true
         server = true
+
+        if (project.name == "fabric") {
+            requires(rootProject.fabric_api_project_name)
+            optional(rootProject.modmenu_project_name)
+        }
 
         requires(rootProject.config_overhauled_project_name)
         requires(rootProject.enchantment_core_project_name)
